@@ -42,11 +42,14 @@ const price = (mrp, discount) => {
 
 const mk = (n, name, categoryId, composition, manufacturer, packSize, mrp, discount, opts = {}) => {
   const { price: p, discountedPrice: dp } = price(mrp, discount);
+  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
   return P({
     id: `prod-${String(n).padStart(3, '0')}`,
-    slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''),
+    slug,
     name, categoryId, composition, manufacturer, packSize,
     price: p, discountedPrice: dp, discountPercentage: discount,
+    image: opts.image ?? `/products/${slug}.png`,
+    imageUrl: opts.imageUrl || '',
     description: opts.description || `${name} by ${manufacturer}. Contains ${composition}. Used as directed by your physician. Store in a cool, dry place away from direct sunlight. Keep out of reach of children. Read the label carefully before use.`,
     pharmacyId: opts.pharmacyId || 'pharmacy-001',
     rating: opts.rating ?? 4.5,

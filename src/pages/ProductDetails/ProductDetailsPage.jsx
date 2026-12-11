@@ -3,7 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import {
-  Star, Minus, Plus, ShoppingCart, FileWarning, ShieldCheck, Truck, MapPin, ChevronRight, ArrowLeft, ImageOff,
+  Star, Minus, Plus, ShoppingCart, FileWarning, ShieldCheck, Truck, MapPin, ChevronRight, ArrowLeft,
 } from 'lucide-react';
 import { QUERY_KEYS } from '@/common/queryKeys';
 import { productService } from '@/services/product.service';
@@ -15,6 +15,7 @@ import { useAppStore } from '@/store/authStore';
 import Badge from '@/components/ui/Badge';
 import { ProductGridSkeleton } from '@/components/ui/Loader';
 import ProductCard from '@/features/products/components/ProductCard';
+import ProductImage from '@/features/products/components/ProductImage';
 
 export default function ProductDetailsPage() {
   const { productId } = useParams();
@@ -90,14 +91,12 @@ export default function ProductDetailsPage() {
 
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="relative flex h-80 items-center justify-center rounded-3xl border border-hairline bg-white p-8 shadow-card sm:h-[420px]">
-          {product.image ? (
-            <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
-          ) : (
-            <div className="flex flex-col items-center gap-3 text-slate-300">
-              <ImageOff className="h-14 w-14" />
-              <span className="text-sm font-semibold text-slate-400">{product.packSize}</span>
-            </div>
-          )}
+          <ProductImage
+            product={product}
+            className="h-full w-full object-contain"
+            iconClassName="h-14 w-14"
+            labelClassName="text-sm font-semibold text-slate-400"
+          />
           <div className="absolute left-4 top-4 flex flex-col items-start gap-2">
             {product.discountPercentage > 0 && <Badge tone="red">{product.discountPercentage}% OFF</Badge>}
             {product.requiresPrescription && <Badge tone="amber"><FileWarning className="h-3 w-3" /> Prescription Required</Badge>}

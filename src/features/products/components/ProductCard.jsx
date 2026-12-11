@@ -1,6 +1,6 @@
 import { memo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Star, ShoppingCart, FileWarning, ImageOff } from 'lucide-react';
+import { Star, ShoppingCart, FileWarning } from 'lucide-react';
 import { toast } from 'sonner';
 import { ROUTES } from '@/constants/routes';
 import { formatCurrency } from '@/common/utils';
@@ -8,6 +8,7 @@ import { MESSAGES } from '@/constants/messages';
 import { useCartStore } from '@/store/cartStore';
 import { useAppStore } from '@/store/authStore';
 import Badge from '@/components/ui/Badge';
+import ProductImage from './ProductImage';
 
 function ProductCard({ product }) {
   const navigate = useNavigate();
@@ -35,14 +36,10 @@ function ProductCard({ product }) {
       className="group flex cursor-pointer flex-col rounded-2xl border border-hairline bg-white p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover"
     >
       <div className="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
-        {product.image ? (
-          <img src={product.image} alt={product.name} className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 text-slate-300">
-            <ImageOff className="h-7 w-7" />
-            <span className="text-[11px] font-medium text-slate-400">{product.packSize}</span>
-          </div>
-        )}
+        <ProductImage
+          product={product}
+          className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+        />
         <div className="absolute left-2 top-2 flex flex-col items-start gap-1.5">
           {product.discountPercentage > 0 && <Badge tone="red" size="sm">{product.discountPercentage}% OFF</Badge>}
           {product.requiresPrescription && (

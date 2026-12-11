@@ -76,6 +76,8 @@ interface ProductCatalogOverride {
   discountedPrice: number;
   discountPercentage: number;
   description: string;
+  imageUrl?: string;
+  image?: string;
   pharmacyId: string;
   rating: number;
   requiresPrescription: boolean;
@@ -247,6 +249,20 @@ function slugifyName(name: string): string {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+const IMAGE_EXT_RE = /\.(png|jpe?g|webp|svg|avif|gif)$/i;
+
+function readLocalProductImages(rootDir: string): Record<string, string> {
+  const productsDir = path.join(rootDir, 'public', 'products');
+  if (!fs.existsSync(productsDir)) return {};
+  const map: Record<string, string> = {};
+  for (const entry of fs.readdirSync(productsDir, { withFileTypes: true })) {
+    if (!entry.isFile() || !IMAGE_EXT_RE.test(entry.name)) continue;
+    const stem = entry.name.replace(/\.[^.]+$/, '').toLowerCase();
+    map[stem] = `/products/${entry.name}`;
+  }
+  return map;
+}
+
 function computeOrderTotals(items: OrderItemRecord[]) {
   const subtotal = items.reduce((sum, i) => sum + Number(i.price || 0) * Number(i.quantity || 0), 0);
   const discount = items.reduce((sum, i) => sum + (Number(i.price || 0) - Number(i.discountedPrice || 0)) * Number(i.quantity || 0), 0);
@@ -326,11 +342,13 @@ function createAuthMiddleware(rootDir: string) {
       if (urlPath === '/api/products/catalog' && req.method === 'GET') {
         const catalogDb = readCatalogDb(catalogPath);
         const discountsDb = readDiscountsDb(discountsPath);
+        const localImages = readLocalProductImages(rootDir);
         return sendJson(res, 200, {
           added: catalogDb.added,
           updated: catalogDb.updated,
           deletedIds: catalogDb.deletedIds,
           discounts: discountsDb.discounts,
+          localImages,
         });
       }
 
@@ -399,6 +417,7 @@ function createAuthMiddleware(rootDir: string) {
           const stock = Math.max(0, Math.round(Number(body.stock ?? 100)));
           const requiresPrescription = Boolean(body.requiresPrescription);
           const description = String(body.description || '').trim();
+          const imageUrl = String(body.imageUrl || '').trim();
 
           if (!name || !categoryId || Number.isNaN(price) || price <= 0) {
             return sendJson(res, 400, { message: 'Valid product name, category, and positive MRP are required.' });
@@ -418,6 +437,8 @@ function createAuthMiddleware(rootDir: string) {
             discountedPrice,
             discountPercentage,
             description: description || `${name} by ${manufacturer || 'MedsSeva Partner'}.`,
+            imageUrl,
+            image: imageUrl,
             pharmacyId: 'pharmacy-001',
             rating: 4.5,
             requiresPrescription,
@@ -454,6 +475,11 @@ function createAuthMiddleware(rootDir: string) {
           if (body.manufacturer !== undefined) patch.manufacturer = String(body.manufacturer).trim();
           if (body.packSize !== undefined) patch.packSize = String(body.packSize).trim();
           if (body.description !== undefined) patch.description = String(body.description).trim();
+          if (body.imageUrl !== undefined) {
+            const cleanedUrl = String(body.imageUrl).trim();
+            patch.imageUrl = cleanedUrl;
+            patch.image = cleanedUrl;
+          }
           if (body.requiresPrescription !== undefined) patch.requiresPrescription = Boolean(body.requiresPrescription);
           if (body.stock !== undefined) patch.stock = Math.max(0, Math.round(Number(body.stock)));
           if (price !== undefined) patch.price = price;

@@ -17,6 +17,7 @@ async function fetchCatalogState() {
         updated: data?.updated && typeof data.updated === 'object' ? data.updated : {},
         deletedIds: Array.isArray(data?.deletedIds) ? data.deletedIds : [],
         discounts: data?.discounts && typeof data.discounts === 'object' ? data.discounts : {},
+        localImages: data?.localImages && typeof data.localImages === 'object' ? data.localImages : {},
       };
     }
   } catch {
@@ -27,15 +28,33 @@ async function fetchCatalogState() {
     updated: {},
     deletedIds: [],
     discounts: getStorageItem(LOCAL_DISCOUNTS_KEY, {}),
+    localImages: {},
   };
 }
 
-const decorate = (product, overrides = {}) => {
+const resolveProductImage = (product, localImages = {}) => {
+  const slugKey = String(product.slug || '').toLowerCase();
+  const idKey = String(product.id || '').toLowerCase();
+  const customMatch = String(product.image || '').match(/^\/products\/([^/.]+)/i);
+  const customKey = customMatch ? customMatch[1].toLowerCase() : '';
+  const localImg = localImages[customKey] || localImages[slugKey] || localImages[idKey] || '';
+  const imageUrl = product.imageUrl || '';
+  // Prefer local file in public/products/; fall back to configured imageUrl, then mockData path.
+  return {
+    image: localImg || imageUrl || product.image || '',
+    imageUrl,
+  };
+};
+
+const decorate = (product, overrides = {}, localImages = {}) => {
   const overrideDiscount = overrides[product.id];
   const discountPercentage = typeof overrideDiscount === 'number' ? overrideDiscount : product.discountPercentage;
   const discountedPrice = Math.round(product.price * (1 - discountPercentage / 100) * 100) / 100;
+  const { image, imageUrl } = resolveProductImage(product, localImages);
   return {
     ...product,
+    image,
+    imageUrl,
     discountPercentage,
     discountedPrice,
     pharmacy: getPharmacy(product.pharmacyId),
@@ -43,14 +62,14 @@ const decorate = (product, overrides = {}) => {
 };
 
 async function getMergedProducts() {
-  const { added, updated, deletedIds, discounts } = await fetchCatalogState();
+  const { added, updated, deletedIds, discounts, localImages } = await fetchCatalogState();
   const deletedSet = new Set(deletedIds);
   const base = PRODUCTS.filter((p) => p.isActive && !deletedSet.has(p.id)).map((p) =>
-    decorate(updated[p.id] ? { ...p, ...updated[p.id] } : p, discounts),
+    decorate(updated[p.id] ? { ...p, ...updated[p.id] } : p, discounts, localImages),
   );
   const addedList = added
     .filter((p) => p && p.isActive !== false && !deletedSet.has(p.id))
-    .map((p) => decorate(p, discounts));
+    .map((p) => decorate(p, discounts, localImages));
   return [...addedList, ...base];
 }
 

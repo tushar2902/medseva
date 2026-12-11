@@ -17,6 +17,7 @@ import { formatCurrency, formatDate, formatTime } from '@/common/utils';
 import Badge from '@/components/ui/Badge';
 import Loader from '@/components/ui/Loader';
 import Modal from '@/components/ui/Modal';
+import ProductImage from '@/features/products/components/ProductImage';
 
 const TABS = [
   { id: 'products', label: 'Products (Add / Edit)', icon: Boxes },
@@ -34,6 +35,7 @@ const EMPTY_PRODUCT_FORM = {
   price: '',
   discountPercentage: '10',
   stock: '100',
+  imageUrl: '',
   description: '',
   requiresPrescription: false,
 };
@@ -173,6 +175,7 @@ export default function PharmacyAdminPage() {
       price: String(product.price ?? ''),
       discountPercentage: String(product.discountPercentage ?? 0),
       stock: String(product.stock ?? 100),
+      imageUrl: product.imageUrl || '',
       description: product.description || '',
       requiresPrescription: Boolean(product.requiresPrescription),
     });
@@ -206,6 +209,7 @@ export default function PharmacyAdminPage() {
       price: mrp,
       discountPercentage: discount,
       stock: Number.isNaN(stock) ? 0 : stock,
+      imageUrl: productForm.imageUrl.trim(),
       description: productForm.description.trim(),
       requiresPrescription: productForm.requiresPrescription,
     };
@@ -341,13 +345,20 @@ export default function PharmacyAdminPage() {
                     {filteredProducts.map((p) => (
                       <tr key={p.id} className="hover:bg-slate-50/70">
                         <td className="py-3 pr-4">
-                          <div className="flex items-center gap-2">
-                            <p className="font-bold text-body">{p.name}</p>
-                            {p.requiresPrescription && <Badge tone="amber" size="sm">Rx</Badge>}
+                          <div className="flex items-center gap-3">
+                            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-hairline bg-slate-50">
+                              <ProductImage product={p} className="h-full w-full object-contain p-0.5" iconClassName="h-4 w-4" labelClassName="hidden" />
+                            </span>
+                            <div>
+                              <div className="flex items-center gap-2">
+                                <p className="font-bold text-body">{p.name}</p>
+                                {p.requiresPrescription && <Badge tone="amber" size="sm">Rx</Badge>}
+                              </div>
+                              <p className="text-xs text-subtle">
+                                {p.composition} · {p.manufacturer} · {p.packSize}
+                              </p>
+                            </div>
                           </div>
-                          <p className="text-xs text-subtle">
-                            {p.composition} · {p.manufacturer} · {p.packSize}
-                          </p>
                         </td>
                         <td className="py-3 pr-4 text-xs font-medium text-subtle">{getCategoryName(p.categoryId)}</td>
                         <td className="py-3 pr-4 text-subtle">{formatCurrency(p.price)}</td>
@@ -737,6 +748,31 @@ export default function PharmacyAdminPage() {
                   className="input-base"
                 />
               </div>
+            </div>
+
+            <div className="sm:col-span-2">
+              <label className="label-base">Image URL (fallback when not in public/products/)</label>
+              <div className="flex items-center gap-3">
+                <input
+                  value={productForm.imageUrl}
+                  onChange={(e) => setProductForm((f) => ({ ...f, imageUrl: e.target.value }))}
+                  placeholder="https://example.com/medicine.png or /products/item.png"
+                  className="input-base flex-1"
+                />
+                {productForm.imageUrl.trim() && (
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-hairline bg-slate-50">
+                    <ProductImage
+                      product={{ name: productForm.name, image: productForm.imageUrl.trim(), imageUrl: productForm.imageUrl.trim() }}
+                      className="h-full w-full object-contain p-1"
+                      iconClassName="h-4 w-4"
+                      labelClassName="hidden"
+                    />
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 text-[11px] text-subtle">
+                If a matching file exists in <code className="text-body">public/products/</code> (by product slug or ID), that local image is used first; otherwise this Image URL is used.
+              </p>
             </div>
 
             <div className="sm:col-span-2">
