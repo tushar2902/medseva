@@ -1,0 +1,17 @@
+export const MESSAGES = {
+  CART_ADDED: 'Added to cart',
+  CART_REMOVED: 'Removed from cart',
+  CART_CLEARED: 'Cart cleared',
+  ORDER_PLACED: 'Your order has been placed successfully',
+  LOGIN_SUCCESS: 'Welcome back! You are signed in.',
+  REGISTER_SUCCESS: 'Your account has been created. Welcome to MedsSeva!',
+  LOGOUT_SUCCESS: 'You have been signed out.',
+  PROFILE_UPDATED: 'Profile updated',
+  ADDRESS_SAVED: 'Address saved',
+  PRESCRIPTION_REQUIRED: 'This medicine requires a valid prescription. Please upload one to continue.',
+  EMPTY_CART: 'Your cart is empty',
+  EMPTY_ORDERS: 'No orders yet',
+  EMPTY_PRODUCTS: 'No products found',
+  GENERIC_ERROR: 'Something went wrong. Please try again.',
+  TRACKING_SIMULATED: 'Order tracking is simulated for demonstration purposes.',
+};

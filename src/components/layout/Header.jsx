@@ -1,0 +1,263 @@
+import { Link } from 'react-router-dom';
+import { HeartPulse, MapPin, Search, ShoppingCart, ChevronDown, User, Menu, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ROUTES, CATEGORY_SLUGS } from '@/constants/routes';
+import { CATEGORIES } from '@/common/mockData';
+import { useDebounce } from '@/common/hooks/useDebounce';
+import { productService } from '@/services/product.service';
+import { useAuthStore, useAppStore } from '@/store/authStore';
+import { selectCartCount } from '@/store/cartStore';
+
+const NAV_LINKS = [
+  { label: 'Home', to: ROUTES.HOME },
+  { label: 'Medicines', to: ROUTES.category(CATEGORY_SLUGS.MEDICINES) },
+  { label: 'Services', to: ROUTES.SERVICES },
+  { label: 'Devices', to: ROUTES.MEDICAL_DEVICES },
+  { label: 'Wellness', to: ROUTES.MENTAL_WELLNESS },
+];
+
+const LOCATIONS = ['Nagpur, Maharashtra', 'Dharampeth, Nagpur', 'Sitabuldi, Nagpur', 'Civil Lines, Nagpur', 'Ramdaspeth, Nagpur'];
+
+export default function Header() {
+  const navigate = useNavigate();
+  const [search, setSearch] = useState('');
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [showLocation, setShowLocation] = useState(false);
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
+  const debounced = useDebounce(search, 250);
+  const [suggestions, setSuggestions] = useState([]);
+  const headerRef = useRef(null);
+
+  const user = useAuthStore((s) => s.user);
+  const openAuthModal = useAppStore((s) => s.openAuthModal);
+  const openCartDrawer = useAppStore((s) => s.openCartDrawer);
+  const selectedLocation = useAppStore((s) => s.selectedLocation);
+  const setLocation = useAppStore((s) => s.setLocation);
+  const cartCount = useCartStore(selectCartCount);
+
+  useEffect(() => {
+    if (!debounced.trim()) {
+      setSuggestions([]);
+      return undefined;
+    }
+    let cancelled = false;
+    productService.getAll({ search: debounced, pageSize: 5 }).then((res) => {
+      if (!cancelled) setSuggestions(res.items);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [debounced]);
+
+  useEffect(() => {
+    const onClick = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setShowSuggestions(false);
+        setShowLocation(false);
+      }
+    };
+    document.addEventListener('mousedown', onClick);
+    return () => document.removeEventListener('mousedown', onClick);
+  }, []);
+
+  const submitSearch = (e) => {
+    e.preventDefault();
+    if (!search.trim()) return;
+    navigate(`${ROUTES.PRODUCTS}?search=${encodeURIComponent(search.trim())}`);
+    setShowSuggestions(false);
+  };
+
+  const goAccount = () => {
+    if (user) navigate(ROUTES.PROFILE);
+    else openAuthModal('login');
+  };
+
+  return (
+    <header ref={headerRef} className="sticky top-0 z-40 bg-white shadow-sm">
+      <div className="container-app">
+        <div className="flex h-16 items-center gap-4 lg:h-[72px]">
+          <Link to={ROUTES.HOME} className="flex shrink-0 items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white">
+              <HeartPulse className="h-5 w-5" />
+            </span>
+            <span className="text-xl font-extrabold tracking-tight text-navy-900">
+              Meds<span className="text-primary-600">Seva</span>
+            </span>
+          </Link>
+
+          <div className="relative hidden lg:block">
+            <button
+              onClick={() => setShowLocation((v) => !v)}
+              className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium text-body transition hover:bg-slate-50"
+            >
+              <MapPin className="h-4 w-4 text-primary-600" />
+              <span className="max-w-[140px] truncate">{selectedLocation}</span>
+              <ChevronDown className="h-3.5 w-3.5 text-subtle" />
+            </button>
+            {showLocation && (
+              <div className="absolute left-0 top-full mt-2 w-64 rounded-xl border border-hairline bg-white py-2 shadow-card-hover">
+                <p className="px-4 pb-2 text-xs font-semibold uppercase tracking-wide text-subtle">Deliver to</p>
+                {LOCATIONS.map((loc) => (
+                  <button
+                    key={loc}
+                    onClick={() => { setLocation(loc); setShowLocation(false); }}
+                    className={`flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm transition hover:bg-slate-50 ${loc === selectedLocation ? 'font-semibold text-primary-600' : 'text-body'}`}
+                  >
+                    <MapPin className="h-3.5 w-3.5" />
+                    {loc}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="relative hidden flex-1 md:block">
+            <form onSubmit={submitSearch}>
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
+              <input
+                value={search}
+                onChange={(e) => { setSearch(e.target.value); setShowSuggestions(true); }}
+                onFocus={() => setShowSuggestions(true)}
+                placeholder="Search medicines, salts, baby care, skincare..."
+                className="input-base pl-11"
+                aria-label="Search products"
+              />
+            </form>
+            {showSuggestions && suggestions.length > 0 && (
+              <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-hairline bg-white shadow-card-hover">
+                {suggestions.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => { navigate(ROUTES.product(s.slug)); setShowSuggestions(false); setSearch(''); }}
+                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
+                  >
+                    <Search className="h-3.5 w-3.5 shrink-0 text-subtle" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-body">{s.name}</span>
+                      <span className="block truncate text-xs text-subtle">{s.composition}</span>
+                    </span>
+                  </button>
+                ))}
+                <button
+                  onClick={submitSearch}
+                  className="w-full border-t border-hairline px-4 py-2.5 text-left text-sm font-semibold text-primary-600 hover:bg-slate-50"
+                >
+                  See all results for "{search}"
+                </button>
+              </div>
+            )}
+          </div>
+
+          <div className="ml-auto flex items-center gap-2">
+            <button
+              onClick={openCartDrawer}
+              className="relative flex h-11 w-11 items-center justify-center rounded-xl text-body transition hover:bg-slate-50"
+              aria-label="Open cart"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              {cartCount > 0 && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-primary-600 px-1 text-[11px] font-bold text-white">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            {user ? (
+              <button
+                onClick={goAccount}
+                className="hidden items-center gap-2.5 rounded-xl border border-hairline px-3.5 py-2 text-left transition hover:border-primary-600 sm:flex"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-navy-900 text-xs font-bold text-white">
+                  {user.name?.[0]?.toUpperCase()}
+                </span>
+                <span>
+                  <span className="block text-[11px] text-subtle">Hello,</span>
+                  <span className="block max-w-[100px] truncate text-sm font-semibold text-body">{user.name?.split(' ')[0]}</span>
+                </span>
+              </button>
+            ) : (
+              <button
+                onClick={() => openAuthModal('login')}
+                className="hidden items-center gap-2 rounded-xl bg-navy-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800 sm:flex"
+              >
+                <User className="h-4 w-4" />
+                Sign In
+              </button>
+            )}
+
+            <button
+              onClick={() => setShowMobileMenu(true)}
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-body transition hover:bg-slate-50 lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+
+        <nav className="hidden gap-1 border-t border-hairline py-1.5 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <Link
+              key={link.label}
+              to={link.to}
+              className="rounded-lg px-4 py-2 text-sm font-medium text-body transition hover:bg-slate-50 hover:text-primary-600"
+            >
+              {link.label}
+            </Link>
+          ))}
+          <span className="ml-auto flex items-center gap-1.5 rounded-lg bg-success-50 px-3 py-2 text-xs font-semibold text-success-600">
+            <span className="h-1.5 w-1.5 rounded-full bg-success-500" />
+            Open now · Delivery in 30-60 min
+          </span>
+        </nav>
+      </div>
+
+      {showMobileMenu && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div className="absolute inset-0 bg-navy-900/60 animate-fade-in" onClick={() => setShowMobileMenu(false)} />
+          <div className="absolute right-0 top-0 h-full w-[300px] max-w-[85vw] overflow-y-auto bg-white p-6 shadow-drawer animate-slide-in-right">
+            <div className="mb-6 flex items-center justify-between">
+              <span className="text-lg font-extrabold text-navy-900">Menu</span>
+              <button onClick={() => setShowMobileMenu(false)} aria-label="Close menu" className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+            <nav className="mb-6 flex flex-col gap-1">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.label}
+                  to={link.to}
+                  onClick={() => setShowMobileMenu(false)}
+                  className="rounded-xl px-4 py-3 text-sm font-semibold text-body transition hover:bg-slate-50"
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+            <p className="mb-3 px-4 text-xs font-semibold uppercase tracking-wide text-subtle">Categories</p>
+            <nav className="flex flex-col gap-1">
+              {CATEGORIES.map((cat) => (
+                <Link
+                  key={cat.id}
+                  to={ROUTES.category(cat.slug)}
+                  onClick={() => setShowMobileMenu(false)}
+                  className="rounded-xl px-4 py-2.5 text-sm text-body transition hover:bg-slate-50"
+                >
+                  {cat.name}
+                </Link>
+              ))}
+            </nav>
+            {!user && (
+              <button
+                onClick={() => { setShowMobileMenu(false); openAuthModal('login'); }}
+                className="mt-6 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-navy-900 text-sm font-semibold text-white"
+              >
+                <User className="h-4 w-4" /> Sign In
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
