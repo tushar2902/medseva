@@ -2,7 +2,8 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { DELIVERY_CONFIG } from '@/common/mockData';
 
-const computeTotals = (items) => {
+const computeTotals = (itemsOrState) => {
+  const items = Array.isArray(itemsOrState) ? itemsOrState : itemsOrState?.items || [];
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
   const discount = items.reduce((sum, i) => sum + (i.price - i.discountedPrice) * i.quantity, 0);
   const payable = items.reduce((sum, i) => sum + i.discountedPrice * i.quantity, 0);

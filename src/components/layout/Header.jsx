@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { HeartPulse, MapPin, Search, ShoppingCart, ChevronDown, User, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { ROUTES, CATEGORY_SLUGS } from '@/constants/routes';
@@ -6,7 +6,7 @@ import { CATEGORIES } from '@/common/mockData';
 import { useDebounce } from '@/common/hooks/useDebounce';
 import { productService } from '@/services/product.service';
 import { useAuthStore, useAppStore } from '@/store/authStore';
-import { selectCartCount } from '@/store/cartStore';
+import { useCartStore, selectCartCount } from '@/store/cartStore';
 
 const NAV_LINKS = [
   { label: 'Home', to: ROUTES.HOME },

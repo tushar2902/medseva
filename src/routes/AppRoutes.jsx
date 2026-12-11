@@ -6,6 +6,7 @@ import BlankLayout from '@/layouts/BlankLayout';
 import ProtectedRoute from './ProtectedRoute';
 import Loader from '@/components/ui/Loader';
 import useLegacyAuthRedirect from './useLegacyAuthRedirect';
+import { ROUTES } from '@/constants/routes';
 
 import LandingPage from '@/pages/Landing/LandingPage';
 
@@ -34,11 +35,11 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<BlankLayout />}>
-        <Route path="/" element={<LandingPage />} />
+        <Route path={ROUTES.LANDING} element={<LandingPage />} />
       </Route>
 
       <Route element={<MainLayout />}>
-        <Route path="/home" element={withSuspense(<HomePage />)} />
+        <Route path={ROUTES.HOME} element={withSuspense(<HomePage />)} />
         <Route path="/products" element={withSuspense(<ProductsPage />)} />
         <Route path="/products/:productId" element={withSuspense(<ProductDetailsPage />)} />
         <Route path="/categories" element={withSuspense(<CategoriesPage />)} />

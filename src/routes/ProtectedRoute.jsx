@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuthStore, useAppStore } from '@/store/authStore';
+import { ROUTES } from '@/constants/routes';
 
 export default function ProtectedRoute({ children }) {
   const user = useAuthStore((s) => s.user);
@@ -10,6 +11,6 @@ export default function ProtectedRoute({ children }) {
     if (!user) openAuthModal('login');
   }, [user, openAuthModal]);
 
-  if (!user) return <Navigate to="/" replace />;
+  if (!user) return <Navigate to={ROUTES.HOME} replace />;
   return children;
 }

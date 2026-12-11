@@ -1,5 +1,6 @@
 export const ROUTES = {
-  HOME: '/',
+  LANDING: '/',
+  HOME: '/home',
   PRODUCTS: '/products',
   PRODUCT_DETAILS: '/products/:productId',
   product: (id) => `/products/${id}`,

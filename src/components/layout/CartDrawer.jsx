@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { X, Minus, Plus, Trash2, ShoppingBag, Truck, FileWarning, ArrowRight } from 'lucide-react';
 import { ROUTES } from '@/constants/routes';
 import { formatCurrency } from '@/common/utils';
 import { DELIVERY_CONFIG } from '@/common/mockData';
 import { MESSAGES } from '@/constants/messages';
-import { useCartStore, selectCartTotals } from '@/store/cartStore';
+import { useCartStore, computeCartTotals } from '@/store/cartStore';
 import { useAppStore } from '@/store/authStore';
 import PrescriptionUpload from '@/features/prescriptions/components/PrescriptionUpload';
 
@@ -16,7 +16,7 @@ export default function CartDrawer() {
   const items = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
-  const totals = useCartStore(selectCartTotals);
+  const totals = useMemo(() => computeCartTotals(items), [items]);
 
   useEffect(() => {
     if (!isOpen) return undefined;

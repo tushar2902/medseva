@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Minus, Plus, Trash2, ShoppingBag, FileWarning } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { formatCurrency } from '@/common/utils';
@@ -10,12 +11,12 @@ export default function CartPage() {
   const items = useCartStore((s) => s.items);
   const updateQuantity = useCartStore((s) => s.updateQuantity);
   const removeItem = useCartStore((s) => s.removeItem);
-  const totals = useCartStore((s) => {
-    const subtotal = s.items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-    const discount = s.items.reduce((sum, i) => sum + (i.price - i.discountedPrice) * i.quantity, 0);
-    const payable = s.items.reduce((sum, i) => sum + i.discountedPrice * i.quantity, 0);
+  const totals = useMemo(() => {
+    const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+    const discount = items.reduce((sum, i) => sum + (i.price - i.discountedPrice) * i.quantity, 0);
+    const payable = items.reduce((sum, i) => sum + i.discountedPrice * i.quantity, 0);
     return { subtotal, discount, payable };
-  });
+  }, [items]);
 
   if (items.length === 0) {
     return (
