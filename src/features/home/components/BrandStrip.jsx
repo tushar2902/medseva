@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Pill, Plus } from 'lucide-react';
 import { BRANDS } from '@/common/mockData';
 
@@ -5,6 +6,49 @@ const BRAND_ACCENTS = [
   '#D97706', '#0284C7', '#4F46E5', '#16A34A', '#0D9488',
   '#2563EB', '#1E3A8A', '#059669', '#0369A1', '#DC2626',
 ];
+
+function BrandCard({ brand, accent }) {
+  const name = typeof brand === 'string' ? brand : brand?.name || '';
+  const imageUrl = typeof brand === 'string' ? '' : brand?.imageUrl || '';
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imageUrl]);
+
+  const showImage = Boolean(imageUrl) && !imgFailed;
+
+  return (
+    <div
+      className="flex flex-col items-center justify-center rounded-2xl border border-hairline bg-surface px-3 py-4 text-center transition hover:border-primary-300 hover:bg-primary-50/30"
+      title={name}
+    >
+      {showImage ? (
+        <>
+          <div className="mb-2 flex h-12 w-full items-center justify-center">
+            <img
+              src={imageUrl}
+              alt={name}
+              className="max-h-full max-w-[110px] object-contain"
+              onError={() => setImgFailed(true)}
+            />
+          </div>
+          <span className="text-xs font-semibold text-navy-900 sm:text-sm">{name}</span>
+        </>
+      ) : (
+        <>
+          <span
+            className="text-sm font-extrabold tracking-tight sm:text-base"
+            style={{ color: accent }}
+          >
+            {name}
+          </span>
+          <span className="mt-1 text-[11px] font-medium text-subtle">{name}</span>
+        </>
+      )}
+    </div>
+  );
+}
 
 export default function BrandStrip() {
   return (
@@ -16,21 +60,16 @@ export default function BrandStrip() {
         </h2>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-          {BRANDS.map((brand, idx) => (
-            <div
-              key={brand}
-              className="flex flex-col items-center justify-center rounded-2xl border border-hairline bg-surface px-3 py-4 text-center transition hover:border-primary-300 hover:bg-primary-50/30"
-              title={brand}
-            >
-              <span
-                className="text-sm font-extrabold tracking-tight sm:text-base"
-                style={{ color: BRAND_ACCENTS[idx % BRAND_ACCENTS.length] }}
-              >
-                {brand}
-              </span>
-              <span className="mt-1 text-[11px] font-medium text-subtle">{brand}</span>
-            </div>
-          ))}
+          {BRANDS.map((brand, idx) => {
+            const key = typeof brand === 'string' ? brand : brand?.name || idx;
+            return (
+              <BrandCard
+                key={key}
+                brand={brand}
+                accent={BRAND_ACCENTS[idx % BRAND_ACCENTS.length]}
+              />
+            );
+          })}
         </div>
 
         <div className="mt-6 flex items-center justify-center gap-4 text-primary-600">

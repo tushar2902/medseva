@@ -140,8 +140,16 @@ export const PRODUCTS = [
 ];
 
 export const BRANDS = [
-  'Sun Pharma', 'Cipla', "Dr. Reddy's", 'Lupin', 'Zydus',
-  'Mankind', 'Alkem', 'Torrent Pharma', 'Abbott', 'Glenmark',
+  { name: 'Sun Pharma', imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRNntvPDvibCwGGWAiC5k5mkvpjdWeB6KLxnUONPXJnA&s' },
+  { name: 'Cipla', imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/b/be/Cipla_logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original' },
+  { name: "Dr. Reddy's", imageUrl: 'https://www.drugdiscoverytrends.com/wp-content/uploads/2021/05/Dr-Reddys-Laboratories.png' },
+  { name: 'Lupin', imageUrl: 'https://thumb.wikimedia.org/wikipedia/en/thumb/f/f7/The_Lupin_Logo.svg/1280px-The_Lupin_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail' },
+  { name: 'Zydus', imageUrl: 'https://upload.wikimedia.org/wikipedia/en/0/0f/Zydus_Lifesciences.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original' },
+  { name: 'Mankind', imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzIn9QUPoFlB_F0Xf4VaEX8yB7j5erE5dMIbO8-dem7rMYAcyDoNpBSzs&s=10' },
+  { name: 'Alkem', imageUrl: 'https://thumb.wikimedia.org/wikipedia/en/thumb/c/cf/Alkem_Laboratories.svg/1280px-Alkem_Laboratories.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail' },
+  { name: 'Torrent Pharma', imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqZtAkKIlL_8P7awa83yOvNsyh3EAcAurctokUlNQZdEFBzcRQBaTTheyo&s=10' },
+  { name: 'Abbott', imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBh0jHxx0r75gBfONgIh-qGxb93JnOJiaJgCJfugDScqjm5ayZhWePOw&s=10' },
+  { name: 'Glenmark', imageUrl: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA3CwGvT7U-TM3GTJmCBmRfbSMn3dlIoxGnkexdQjL0g&s=10' },
 ];
 
 export const OFFERS = [
