@@ -1,22 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, HeartPulse, Stethoscope } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ROUTES, CATEGORY_SLUGS } from '@/constants/routes';
 import { productService } from '@/services/product.service';
 import ProductCard from '@/features/products/components/ProductCard';
 import { ProductGridSkeleton } from '@/components/ui/Loader';
 import { QUERY_KEYS } from '@/common/queryKeys';
 import { useQuery } from '@tanstack/react-query';
-
-const DEVICE_TYPES = [
-  'BP Monitor',
-  'Thermometer',
-  'Glucometer Kit',
-  'Nebulizer',
-  'Pulse Oximeter',
-  'Oxygen Mask',
-  'Steam Inhaler',
-  'Weight Scale',
-];
 
 export default function DeviceShowcase() {
   const { data, isLoading } = useQuery({
@@ -41,25 +30,12 @@ export default function DeviceShowcase() {
           </Link>
         </div>
 
-        <div className="mb-6 rounded-3xl bg-gradient-to-r from-[#0B2C5D] via-[#1D4ED8] to-[#0B2C5D] px-6 py-7 text-center text-white shadow-card">
-          <div className="mb-2 inline-flex items-center gap-2 rounded-full bg-white/15 px-3.5 py-1 text-xs font-bold">
-            <HeartPulse className="h-4 w-4 text-primary-300" />
-            <Stethoscope className="h-4 w-4 text-sky-200" />
-            Verified Medical Equipment
-          </div>
-          <h2 className="text-2xl font-extrabold tracking-tight sm:text-3xl">
-            Medical Devices — For Better Healthcare
-          </h2>
-          <div className="mt-4 flex flex-wrap justify-center gap-2">
-            {DEVICE_TYPES.map((device) => (
-              <span
-                key={device}
-                className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white/95"
-              >
-                {device}
-              </span>
-            ))}
-          </div>
+        <div className="mb-6 overflow-hidden rounded-3xl border border-hairline bg-white p-3 shadow-card sm:p-5">
+          <img
+            src="/medical-devices.png"
+            alt="Medical Devices — For Better Healthcare"
+            className="mx-auto max-h-[420px] w-full object-contain"
+          />
         </div>
 
         {isLoading ? (
