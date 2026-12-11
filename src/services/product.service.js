@@ -3,6 +3,7 @@ import { getStorageItem } from '@/common/storage';
 
 const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms));
 const LOCAL_DISCOUNTS_KEY = 'medsseva:product_discounts';
+const LOCAL_CATALOG_KEY = 'medsseva:products_catalog';
 
 const getPharmacy = (pharmacyId) => PHARMACIES.find((p) => p.id === pharmacyId) || PHARMACIES[0];
 
@@ -21,12 +22,13 @@ async function fetchCatalogState() {
       };
     }
   } catch {
-    // fallback below
+    // fallback below for static deployments (e.g. Vercel)
   }
+  const localCatalog = getStorageItem(LOCAL_CATALOG_KEY, {});
   return {
-    added: [],
-    updated: {},
-    deletedIds: [],
+    added: Array.isArray(localCatalog?.added) ? localCatalog.added : [],
+    updated: localCatalog?.updated && typeof localCatalog.updated === 'object' ? localCatalog.updated : {},
+    deletedIds: Array.isArray(localCatalog?.deletedIds) ? localCatalog.deletedIds : [],
     discounts: getStorageItem(LOCAL_DISCOUNTS_KEY, {}),
     localImages: {},
   };
