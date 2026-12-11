@@ -19,7 +19,15 @@ export const ROUTES = {
   PROFILE: '/profile',
   LOGIN: '/login',
   REGISTER: '/register',
+  PHARMACY_ADMIN: '/pharmacy',
+  RIDER_DASHBOARD: '/rider',
   NOT_FOUND: '*',
+};
+
+export const getHomeRouteForRole = (role) => {
+  if (role === 'pharmacy') return ROUTES.PHARMACY_ADMIN;
+  if (role === 'rider') return ROUTES.RIDER_DASHBOARD;
+  return ROUTES.HOME;
 };
 
 export const SERVICE_SLUGS = {
@@ -39,5 +47,9 @@ export const CATEGORY_SLUGS = {
   FIRST_AID: 'first-aid',
   HAIR_CARE: 'hair-care',
   PERSONAL_CARE: 'personal-care',
+  PAIN_RELIEF: 'pain-relief',
+  POLLUTION_CARE: 'pollution-care',
+  HOMEOPATHY: 'homeopathy',
+  SPRAYS_GELS: 'sprays-and-gels',
   DEVICES: 'medical-devices',
 };

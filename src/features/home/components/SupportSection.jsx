@@ -3,25 +3,27 @@ import { SUPPORT } from '@/common/mockData';
 
 export default function SupportSection() {
   return (
-    <section className="container-app py-10">
-      <div className="grid gap-6 rounded-3xl border border-hairline bg-white p-8 shadow-card sm:p-10 lg:grid-cols-2">
+    <section className="container-app py-8">
+      <div className="grid items-center gap-6 rounded-3xl border border-primary-200 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-2">
         <div>
-          <h2 className="mb-2 text-2xl font-extrabold text-navy-900 sm:text-3xl">Need Help? We're Just a Click Away.</h2>
-          <p className="text-sm leading-relaxed text-subtle">
-            Questions about your order, a medicine, or a service? Our Nagpur-based support team is here every day from 8 AM to 10 PM.
+          <h2 className="mb-1.5 text-xl font-extrabold text-navy-900 underline decoration-primary-600/40 underline-offset-4 sm:text-2xl">
+            Need Help? We&apos;re Just A Click Away.
+          </h2>
+          <p className="text-sm font-medium text-subtle">
+            Need Help Ordering... Our Nagpur-based care team is available 24x7 to assist with medicines, prescriptions, or lab bookings.
           </p>
-          <p className="mt-4 flex items-center gap-2 text-sm text-subtle">
+          <p className="mt-3 flex items-center gap-2 text-xs font-medium text-subtle">
             <Mail className="h-4 w-4 text-primary-600" /> {SUPPORT.email}
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row lg:justify-end lg:items-center">
+        <div className="flex flex-col gap-3 sm:flex-row lg:items-center lg:justify-end">
           <a
             href={`https://wa.me/${SUPPORT.whatsapp.replace(/\D/g, '')}`}
             target="_blank"
             rel="noreferrer"
-            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-success-500 px-6 text-sm font-bold text-white transition hover:bg-success-600"
+            className="flex h-12 items-center justify-center gap-2 rounded-xl bg-primary-600 px-6 text-sm font-bold text-white transition hover:bg-primary-700"
           >
-            <MessageCircle className="h-5 w-5" /> Chat on WhatsApp
+            <MessageCircle className="h-5 w-5" /> WhatsApp
           </a>
           <a
             href={`tel:${SUPPORT.phone.replace(/\s/g, '')}`}

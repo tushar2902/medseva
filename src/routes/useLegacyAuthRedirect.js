@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore, useAppStore } from '@/store/authStore';
-import { ROUTES } from '@/constants/routes';
+import { ROUTES, getHomeRouteForRole } from '@/constants/routes';
 
 // /login and /register open the auth modal over the storefront and redirect home.
 export default function useLegacyAuthRedirect(authView) {
@@ -12,7 +12,7 @@ export default function useLegacyAuthRedirect(authView) {
   useEffect(() => {
     if (!authView) return;
     if (user) {
-      navigate(ROUTES.HOME, { replace: true });
+      navigate(getHomeRouteForRole(user.role), { replace: true });
       return;
     }
     openAuthModal(authView === 'register' ? 'register' : 'login');

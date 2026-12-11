@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
 import { getStorageItem, setStorageItem, removeStorageItem } from '@/common/storage';
 
 export const DEMO_ACCOUNTS = {
@@ -10,24 +9,32 @@ export const DEMO_ACCOUNTS = {
 
 export const ROLE_LABELS = { customer: 'Customer', pharmacy: 'Pharmacy Partner', rider: 'Delivery Rider' };
 
-const loadUser = () => getStorageItem('medsseva:user', null);
+export const USER_STORAGE_KEY = 'medsseva:user';
+export const TOKEN_STORAGE_KEY = 'medsseva:token';
 
-export const useAuthStore = create((set, get) => ({
+const loadUser = () => getStorageItem(USER_STORAGE_KEY, null);
+const loadToken = () => getStorageItem(TOKEN_STORAGE_KEY, null);
+
+export const useAuthStore = create((set) => ({
   user: loadUser(),
-  login: (user) => {
-    set({ user });
-    setStorageItem('medsseva:user', user);
+  token: loadToken(),
+  login: (user, token = null) => {
+    set({ user, token });
+    setStorageItem(USER_STORAGE_KEY, user);
+    if (token) setStorageItem(TOKEN_STORAGE_KEY, token);
+    else removeStorageItem(TOKEN_STORAGE_KEY);
   },
   logout: () => {
-    set({ user: null });
-    removeStorageItem('medsseva:user');
+    set({ user: null, token: null });
+    removeStorageItem(USER_STORAGE_KEY);
+    removeStorageItem(TOKEN_STORAGE_KEY);
   },
 }));
 
 export const useAppStore = create((set) => ({
   authModalMode: null, // null | 'login' | 'register'
   isCartDrawerOpen: false,
-  selectedLocation: 'Nagpur, Maharashtra',
+  selectedLocation: 'Home Address · Nagpur',
   openAuthModal: (mode = 'login') => set({ authModalMode: mode }),
   closeAuthModal: () => set({ authModalMode: null }),
   openCartDrawer: () => set({ isCartDrawerOpen: true }),

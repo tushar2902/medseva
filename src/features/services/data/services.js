@@ -5,8 +5,8 @@ export const HEALTHCARE_SERVICES = [
     name: 'Lab Tests',
     tagline: 'Accurate diagnostics from certified labs',
     description: 'Book blood tests, health checkups and full-body panels from NABL-certified labs in Nagpur. Free home sample collection and digital reports the same day.',
-    color: '#E50914',
-    bg: '#FEF2F2',
+    color: '#16A34A',
+    bg: '#F0FDF4',
     highlights: ['Free home sample collection', 'NABL-certified labs', 'Same-day digital reports', 'Doctor-reviewed results'],
     packages: [
       { name: 'Full Body Checkup', tests: 62, price: 1499, oldPrice: 4999 },

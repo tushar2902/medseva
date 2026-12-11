@@ -1,12 +1,14 @@
 import {
   Pill, Baby, Flower2, Dumbbell, Sparkles, Citrus, Cross, Scissors, Droplets, Stethoscope,
+  Activity, Wind, Leaf, SprayCan,
 } from 'lucide-react';
 
 const ICONS = {
   Pill, Baby, Flower2, Dumbbell, Sparkles, Citrus, Cross, Scissors, Droplets, Stethoscope,
+  Activity, Wind, Leaf, SprayCan,
 };
 
-const DEFAULT = { icon: 'Pill', color: '#E50914', bg: '#FEF2F2' };
+const DEFAULT = { icon: 'Pill', color: '#16A34A', bg: '#F0FDF4' };
 
 export default function CategoryIcon({ category, size = 'md' }) {
   const meta = category ? { ...DEFAULT, ...category } : DEFAULT;

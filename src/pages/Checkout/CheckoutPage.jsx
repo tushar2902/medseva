@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -7,14 +7,14 @@ import { toast } from 'sonner';
 import {
   MapPin, FileWarning, CreditCard, ShoppingBag, Banknote, Smartphone, ArrowLeft, CheckCircle2,
 } from 'lucide-react';
-import { addressSchema } from '@/features/checkout/schemas/checkout.schema';
+import { checkoutFormSchema } from '@/features/checkout/schemas/checkout.schema';
 import { PAYMENT_METHODS } from '@/common/mockData';
 import { DELIVERY_CONFIG } from '@/common/mockData';
 import { QUERY_KEYS } from '@/common/queryKeys';
 import { productService } from '@/services/product.service';
 import { orderService } from '@/services/order.service';
 import { useCartStore, computeCartTotals } from '@/store/cartStore';
-import { useAuthStore } from '@/store/authStore';
+import { useAuthStore, useAppStore } from '@/store/authStore';
 import { ROUTES } from '@/constants/routes';
 import { MESSAGES } from '@/constants/messages';
 import { formatCurrency } from '@/common/utils';
@@ -23,16 +23,52 @@ import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import PrescriptionUpload from '@/features/prescriptions/components/PrescriptionUpload';
 import EmptyState from '@/components/ui/EmptyState';
+import UpiPaymentModal from '@/features/checkout/components/UpiPaymentModal';
 
 const ADDRESSES_KEY = 'medsseva:addresses';
 
-function AddressSection({ register, errors }) {
+function AddressSection({ register, errors, savedAddresses, selectedAddressIdx, onSelectSavedAddress }) {
   return (
     <section className="rounded-2xl border border-hairline bg-white p-6 shadow-card">
       <h2 className="mb-1 flex items-center gap-2 text-lg font-bold text-body">
         <MapPin className="h-5 w-5 text-primary-600" /> Delivery Address
       </h2>
       <p className="mb-5 text-sm text-subtle">Where should we deliver your order?</p>
+
+      {savedAddresses.length > 0 && (
+        <div className="mb-5">
+          <p className="mb-2.5 text-xs font-bold uppercase tracking-wide text-subtle">
+            Saved Addresses (tap to autofill)
+          </p>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {savedAddresses.map((addr, idx) => {
+              const isSelected = selectedAddressIdx === idx;
+              return (
+                <button
+                  key={`${addr.house}-${addr.pincode}-${idx}`}
+                  type="button"
+                  onClick={() => onSelectSavedAddress(addr, idx)}
+                  className={`flex flex-col items-start rounded-xl border p-3.5 text-left transition ${
+                    isSelected
+                      ? 'border-primary-600 bg-primary-50/60 ring-1 ring-primary-600/30'
+                      : 'border-hairline bg-surface hover:border-primary-400 hover:bg-white'
+                  }`}
+                >
+                  <div className="flex w-full items-center justify-between gap-2">
+                    <span className="truncate text-sm font-bold text-body">{addr.fullName}</span>
+                    {isSelected && <CheckCircle2 className="h-4 w-4 shrink-0 text-primary-600" />}
+                  </div>
+                  <span className="mt-0.5 line-clamp-2 text-xs text-subtle">
+                    {addr.house}, {addr.street}, {addr.city}, {addr.state} - {addr.pincode}
+                  </span>
+                  <span className="mt-1 text-[11px] font-semibold text-primary-700">Mob: {addr.mobile}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Full name" placeholder="Recipient's full name" error={errors.fullName?.message} {...register('fullName')} />
         <Input label="Mobile number" type="tel" placeholder="10-digit mobile number" error={errors.mobile?.message} {...register('mobile')} />
@@ -82,15 +118,35 @@ function PaymentSection({ register, errors, watched }) {
 export default function CheckoutPage() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
+  const openAuthModal = useAppStore((s) => s.openAuthModal);
+  const isLoggedIn = Boolean(user);
   const items = useCartStore((s) => s.items);
   const clearCart = useCartStore((s) => s.clearCart);
   const [prescriptionFile, setPrescriptionFile] = useState(null);
   const [placing, setPlacing] = useState(false);
+  const [pendingUpiValues, setPendingUpiValues] = useState(null);
+  const [selectedAddressIdx, setSelectedAddressIdx] = useState(null);
 
-  const savedAddresses = getStorageItem(ADDRESSES_KEY, []);
+  const { data: pastOrders = [] } = useQuery({
+    queryKey: [QUERY_KEYS.orders, 'saved-addresses', user?.id],
+    queryFn: () => orderService.getOrders(),
+    enabled: isLoggedIn,
+  });
 
-  const { register, handleSubmit, watch, formState: { errors } } = useForm({
-    resolver: zodResolver(addressSchema),
+  const savedAddresses = useMemo(() => {
+    const localAddrs = getStorageItem(ADDRESSES_KEY, []);
+    const orderAddrs = pastOrders.map((o) => o.address).filter((a) => a && a.house && a.pincode);
+    const merged = [];
+    for (const addr of [...localAddrs, ...orderAddrs]) {
+      if (!merged.some((m) => m.house === addr.house && m.street === addr.street && m.pincode === addr.pincode)) {
+        merged.push(addr);
+      }
+    }
+    return merged.slice(0, 5);
+  }, [pastOrders]);
+
+  const { register, handleSubmit, watch, setValue, getValues, formState: { errors } } = useForm({
+    resolver: zodResolver(checkoutFormSchema),
     defaultValues: {
       fullName: user?.name || '',
       mobile: user?.mobile || '',
@@ -98,6 +154,21 @@ export default function CheckoutPage() {
       paymentMethod: 'COD',
     },
   });
+
+  const handleSelectSavedAddress = (addr, idx) => {
+    setSelectedAddressIdx(idx);
+    const fields = ['fullName', 'mobile', 'house', 'street', 'city', 'state', 'pincode', 'note'];
+    fields.forEach((field) => {
+      setValue(field, addr[field] ?? '', { shouldValidate: true, shouldDirty: true });
+    });
+    toast.success('Address autofilled');
+  };
+
+  useEffect(() => {
+    if (!user) return;
+    if (!getValues('fullName') && user.name) setValue('fullName', user.name);
+    if (!getValues('mobile') && user.mobile) setValue('mobile', user.mobile);
+  }, [user, getValues, setValue]);
 
   const watched = watch();
   const totals = computeCartTotals({ items });
@@ -125,16 +196,31 @@ export default function CheckoutPage() {
     );
   }
 
-  const onSubmit = async (values) => {
-    if (needsRx && !prescriptionFile) {
-      toast.error('Please upload your prescription to continue.', { description: 'Your cart contains prescription-required medicines.' });
-      return;
-    }
+  const finalizeOrder = async (values, paymentDetails = null) => {
     setPlacing(true);
     try {
-      const order = await orderService.createOrder({ items, address: values, paymentMethod: values.paymentMethod, prescriptionFile });
+      const order = await orderService.createOrder({
+        items,
+        address: values,
+        paymentMethod: values.paymentMethod,
+        prescriptionFile,
+        paymentDetails,
+      });
       const addresses = getStorageItem(ADDRESSES_KEY, []);
-      setStorageItem(ADDRESSES_KEY, [values, ...addresses].slice(0, 5));
+      const addressEntry = {
+        fullName: values.fullName,
+        mobile: values.mobile,
+        house: values.house,
+        street: values.street,
+        city: values.city,
+        state: values.state,
+        pincode: values.pincode,
+        note: values.note || '',
+      };
+      const deduped = addresses.filter(
+        (a) => !(a.house === addressEntry.house && a.street === addressEntry.street && a.pincode === addressEntry.pincode),
+      );
+      setStorageItem(ADDRESSES_KEY, [addressEntry, ...deduped].slice(0, 5));
       clearCart();
       toast.success(MESSAGES.ORDER_PLACED, { description: `Order ${order.orderNumber} confirmed` });
       navigate(ROUTES.order(order.id), { replace: true });
@@ -143,6 +229,22 @@ export default function CheckoutPage() {
     } finally {
       setPlacing(false);
     }
+  };
+
+  const onSubmit = async (values) => {
+    if (!isLoggedIn) {
+      openAuthModal('login');
+      return;
+    }
+    if (needsRx && !prescriptionFile) {
+      toast.error('Please upload your prescription to continue.', { description: 'Your cart contains prescription-required medicines.' });
+      return;
+    }
+    if (values.paymentMethod === 'UPI_ON_DELIVERY') {
+      setPendingUpiValues(values);
+      return;
+    }
+    await finalizeOrder(values);
   };
 
   return (
@@ -155,7 +257,13 @@ export default function CheckoutPage() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <div className="grid gap-6 lg:grid-cols-[1fr_380px]">
           <div className="space-y-6">
-            <AddressSection register={register} errors={errors} />
+            <AddressSection
+              register={register}
+              errors={errors}
+              savedAddresses={savedAddresses}
+              selectedAddressIdx={selectedAddressIdx}
+              onSelectSavedAddress={handleSelectSavedAddress}
+            />
 
             {needsRx && (
               <section className="rounded-2xl border border-amber-200 bg-amber-50/60 p-6">
@@ -169,7 +277,7 @@ export default function CheckoutPage() {
               </section>
             )}
 
-            <PaymentSection register={register} errors={errors} watched={watched} />
+            {isLoggedIn && <PaymentSection register={register} errors={errors} watched={watched} />}
           </div>
 
           <aside className="lg:sticky lg:top-40 lg:self-start">
@@ -200,16 +308,54 @@ export default function CheckoutPage() {
                   <span>Total payable</span><span>{formatCurrency(totals.total)}</span>
                 </div>
               </div>
-              <Button type="submit" loading={placing} className="mt-6 w-full" size="lg">
-                Place Order · {formatCurrency(totals.total)}
-              </Button>
-              <p className="mt-3 text-center text-[11px] text-slate-400">
-                Payment is collected on delivery. No advance payment needed.
-              </p>
+              {isLoggedIn ? (
+                <>
+                  <Button type="submit" loading={placing} className="mt-6 w-full" size="lg">
+                    {watched?.paymentMethod === 'UPI_ON_DELIVERY'
+                      ? `Pay via UPI · ${formatCurrency(totals.total)}`
+                      : `Place Order · ${formatCurrency(totals.total)}`}
+                  </Button>
+                  <p className="mt-3 text-center text-[11px] text-slate-400">
+                    {watched?.paymentMethod === 'UPI_ON_DELIVERY'
+                      ? 'Opens Razorpay-style test UPI dialog to complete payment.'
+                      : 'Payment is collected on delivery. No advance payment needed.'}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <Button
+                    type="button"
+                    onClick={() => openAuthModal('login')}
+                    className="mt-6 w-full"
+                    size="lg"
+                  >
+                    Sign In
+                  </Button>
+                  <p className="mt-3 text-center text-[11px] text-slate-400">
+                    Please sign in to choose a payment method and place your order.
+                  </p>
+                </>
+              )}
             </div>
           </aside>
         </div>
       </form>
+
+      <UpiPaymentModal
+        isOpen={Boolean(pendingUpiValues)}
+        amount={totals.total}
+        userEmail={user?.email}
+        userMobile={pendingUpiValues?.mobile || user?.mobile}
+        onClose={() => {
+          setPendingUpiValues(null);
+          toast.info('UPI payment cancelled');
+        }}
+        onSuccess={async (paymentDetails) => {
+          const values = pendingUpiValues;
+          setPendingUpiValues(null);
+          if (values) await finalizeOrder(values, paymentDetails);
+        }}
+      />
     </div>
   );
 }

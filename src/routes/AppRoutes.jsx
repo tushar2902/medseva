@@ -3,7 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import MainLayout from '@/layouts/MainLayout';
 import AuthLayout from '@/layouts/AuthLayout';
 import BlankLayout from '@/layouts/BlankLayout';
-import ProtectedRoute from './ProtectedRoute';
+import ProtectedRoute, { CustomerSiteGate } from './ProtectedRoute';
 import Loader from '@/components/ui/Loader';
 import useLegacyAuthRedirect from './useLegacyAuthRedirect';
 import { ROUTES } from '@/constants/routes';
@@ -22,6 +22,8 @@ const ProfilePage = lazy(() => import('@/pages/Profile/ProfilePage'));
 const ServicesPage = lazy(() => import('@/pages/Services/ServicesPage'));
 const ServiceDetailPage = lazy(() => import('@/pages/Services/ServiceDetailPage'));
 const MentalWellnessPage = lazy(() => import('@/pages/MentalWellness/MentalWellnessPage'));
+const PharmacyAdminPage = lazy(() => import('@/pages/PharmacyAdmin/PharmacyAdminPage'));
+const RiderDashboardPage = lazy(() => import('@/pages/Rider/RiderDashboardPage'));
 const NotFoundPage = lazy(() => import('@/pages/Error/NotFoundPage'));
 
 const withSuspense = (element) => <Suspense fallback={<Loader className="py-32" />}>{element}</Suspense>;
@@ -35,10 +37,18 @@ export default function AppRoutes() {
   return (
     <Routes>
       <Route element={<BlankLayout />}>
-        <Route path={ROUTES.LANDING} element={<LandingPage />} />
+        <Route path={ROUTES.LANDING} element={<CustomerSiteGate><LandingPage /></CustomerSiteGate>} />
+        <Route
+          path={ROUTES.PHARMACY_ADMIN}
+          element={withSuspense(<ProtectedRoute allowedRoles={['pharmacy']}><PharmacyAdminPage /></ProtectedRoute>)}
+        />
+        <Route
+          path={ROUTES.RIDER_DASHBOARD}
+          element={withSuspense(<ProtectedRoute allowedRoles={['rider']}><RiderDashboardPage /></ProtectedRoute>)}
+        />
       </Route>
 
-      <Route element={<MainLayout />}>
+      <Route element={<CustomerSiteGate><MainLayout /></CustomerSiteGate>}>
         <Route path={ROUTES.HOME} element={withSuspense(<HomePage />)} />
         <Route path="/products" element={withSuspense(<ProductsPage />)} />
         <Route path="/products/:productId" element={withSuspense(<ProductDetailsPage />)} />

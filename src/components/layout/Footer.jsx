@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { HeartPulse, MapPin, Phone, Mail, Instagram, Facebook, Twitter, Youtube } from 'lucide-react';
+import { MapPin, Phone, Mail, Instagram, Facebook, Twitter, Youtube } from 'lucide-react';
 import { ROUTES, CATEGORY_SLUGS } from '@/constants/routes';
 import { CATEGORIES, SUPPORT } from '@/common/mockData';
 
@@ -21,20 +21,31 @@ const SERVICES = [
 
 export default function Footer() {
   return (
-    <footer className="mt-16 bg-navy-900 text-slate-300">
+    <footer className="mt-16 border-t border-hairline bg-navy-900 text-slate-300">
       <div className="container-app py-14">
+        <div className="mb-10 rounded-2xl border border-white/10 bg-white/5 px-6 py-6 text-center">
+          <p className="text-2xl font-extrabold tracking-tight text-white">
+            Meds<span className="text-primary-400">Seva</span>
+          </p>
+          <p className="mt-1 text-sm font-semibold text-slate-200">That&apos;s Comes To Your Home</p>
+          <p className="mt-1 text-xs font-medium tracking-wide text-primary-300">
+            Every Dose A Promise Of Care · Voice Of Trust
+          </p>
+        </div>
+
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link to={ROUTES.HOME} className="mb-4 flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600 text-white">
-                <HeartPulse className="h-5 w-5" />
-              </span>
+              <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">
+                <rect width="36" height="36" rx="10" fill="#16A34A" />
+                <path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7V8z" fill="#fff" />
+              </svg>
               <span className="text-xl font-extrabold tracking-tight text-white">
                 Meds<span className="text-primary-400">Seva</span>
               </span>
             </Link>
             <p className="mb-5 max-w-sm text-sm leading-relaxed text-slate-400">
-              Healthcare at your doorstep. Order genuine medicines and everyday healthcare essentials from trusted pharmacies near you in Nagpur.
+              One Hour, One Promise, Better Care. Order genuine medicines and everyday healthcare essentials from Nagpur&apos;s trusted pharmacy network.
             </p>
             <div className="space-y-2.5 text-sm">
               <p className="flex items-center gap-2.5"><MapPin className="h-4 w-4 shrink-0 text-primary-400" />{SUPPORT.address}</p>

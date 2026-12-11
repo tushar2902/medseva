@@ -1,12 +1,12 @@
 import { useNavigate } from 'react-router-dom';
-import { HeartPulse, ArrowRight, ShieldCheck, Clock, MapPin, Pill, Stethoscope, FlaskConical, Sparkles } from 'lucide-react';
-import { ROUTES } from '@/constants/routes';
+import { ArrowRight, ShieldCheck, Clock, MapPin, Pill, Stethoscope, FlaskConical, Sparkles } from 'lucide-react';
+import { ROUTES, SERVICE_SLUGS } from '@/constants/routes';
 
 const PILLARS = [
-  { icon: ShieldCheck, title: 'Verified pharmacies', desc: 'Every partner pharmacy is licensed and verified.' },
-  { icon: Clock, title: '30-60 min delivery', desc: 'Fast doorstep delivery across Nagpur.' },
-  { icon: Pill, title: 'Genuine medicines', desc: 'Sourced direct from licensed distributors.' },
-  { icon: Stethoscope, title: 'Complete care', desc: 'Labs, doctors, therapy and more.' },
+  { icon: ShieldCheck, title: 'Verified pharmacies', desc: "Nagpur's trusted licensed pharmacy network." },
+  { icon: Clock, title: 'Within 1 hour delivery', desc: 'Fast doorstep delivery across Nagpur, 24x7.' },
+  { icon: Pill, title: 'Genuine medicines', desc: '20% off first order & 10% off every order.' },
+  { icon: Stethoscope, title: 'Complete care', desc: 'Lab tests, doctors, physiotherapy & blood bank.' },
 ];
 
 export default function LandingPage() {
@@ -19,9 +19,10 @@ export default function LandingPage() {
       <header className="relative z-10">
         <div className="container-app flex h-20 items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-600 text-white">
-              <HeartPulse className="h-5 w-5" />
-            </span>
+            <svg viewBox="0 0 36 36" className="h-10 w-10 shrink-0" aria-hidden="true">
+              <rect width="36" height="36" rx="10" fill="#16A34A" />
+              <path d="M15 8h6v7h7v6h-7v7h-6v-7H8v-6h7V8z" fill="#fff" />
+            </svg>
             <span className="text-2xl font-extrabold tracking-tight text-white">
               Meds<span className="text-primary-400">Seva</span>
             </span>
@@ -57,7 +58,7 @@ export default function LandingPage() {
                 <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
               </button>
               <button
-                onClick={() => navigate(ROUTES.service('lab-tests'))}
+                onClick={() => navigate(ROUTES.service(SERVICE_SLUGS.LAB_TESTS))}
                 className="flex h-14 items-center gap-3 rounded-2xl border-2 border-white/20 px-8 text-base font-bold text-white transition hover:bg-white/10"
               >
                 <FlaskConical className="h-5 w-5" /> Explore Services

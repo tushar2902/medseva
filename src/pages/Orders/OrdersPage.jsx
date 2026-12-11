@@ -79,7 +79,7 @@ export default function OrdersPage() {
                   )}
                 </div>
                 <div className="flex items-center justify-between border-t border-hairline pt-3 text-sm">
-                  <span className="text-subtle">{order.items.length} items · {order.paymentMethod === 'COD' ? 'Cash on Delivery' : 'UPI on Delivery'}</span>
+                  <span className="text-subtle">{order.items.length} items · {order.paymentMethod === 'COD' ? 'Cash on Delivery' : 'UPI Payment'}</span>
                   <span className="font-extrabold text-body">{formatCurrency(order.totalAmount)}</span>
                 </div>
               </button>

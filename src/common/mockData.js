@@ -1,20 +1,29 @@
 export const CATEGORIES = [
-  { id: 'cat-medicines', slug: 'medicines', name: 'Medicines & Pharmacy', icon: 'Pill', color: '#E50914', bg: '#FEF2F2' },
-  { id: 'cat-baby', slug: 'kids-baby-care', name: 'Kids & Baby Care', icon: 'Baby', color: '#0EA5E9', bg: '#F0F9FF' },
-  { id: 'cat-women', slug: 'womens-wellness', name: "Women's Wellness", icon: 'Flower2', color: '#DB2777', bg: '#FDF2F8' },
-  { id: 'cat-men', slug: 'mens-care', name: "Men's Care", icon: 'Dumbbell', color: '#0D9488', bg: '#F0FDFA' },
-  { id: 'cat-cosmetics', slug: 'cosmetics-skincare', name: 'Cosmetics & Skincare', icon: 'Sparkles', color: '#C026D3', bg: '#FDF4FF' },
+  { id: 'cat-medicines', slug: 'medicines', name: 'Medicines & Pharmacy', icon: 'Pill', color: '#16A34A', bg: '#F0FDF4' },
+  { id: 'cat-baby', slug: 'kids-baby-care', name: 'Baby Care & Mom Care', icon: 'Baby', color: '#0EA5E9', bg: '#F0F9FF' },
+  { id: 'cat-women', slug: 'womens-wellness', name: 'Women Care', icon: 'Flower2', color: '#DB2777', bg: '#FDF2F8' },
+  { id: 'cat-men', slug: 'mens-care', name: 'Man Care', icon: 'Dumbbell', color: '#0D9488', bg: '#F0FDFA' },
+  { id: 'cat-cosmetics', slug: 'cosmetics-skincare', name: 'Skin Care', icon: 'Sparkles', color: '#C026D3', bg: '#FDF4FF' },
   { id: 'cat-vitamins', slug: 'vitamins-supplements', name: 'Vitamins & Supplements', icon: 'Citrus', color: '#16A34A', bg: '#F0FDF4' },
   { id: 'cat-firstaid', slug: 'first-aid', name: 'First Aid', icon: 'Cross', color: '#DC2626', bg: '#FEF2F2' },
   { id: 'cat-hair', slug: 'hair-care', name: 'Hair Care', icon: 'Scissors', color: '#9333EA', bg: '#FAF5FF' },
   { id: 'cat-personal', slug: 'personal-care', name: 'Personal Care', icon: 'Droplets', color: '#2563EB', bg: '#EFF6FF' },
+  { id: 'cat-pain', slug: 'pain-relief', name: 'Pain Relief', icon: 'Activity', color: '#EA580C', bg: '#FFF7ED' },
+  { id: 'cat-pollution', slug: 'pollution-care', name: 'Pollution Care', icon: 'Wind', color: '#0284C7', bg: '#F0F9FF' },
+  { id: 'cat-homeopathy', slug: 'homeopathy', name: 'Homeopathy', icon: 'Leaf', color: '#15803D', bg: '#F0FDF4' },
+  { id: 'cat-sprays', slug: 'sprays-and-gels', name: 'Sprays & Gels', icon: 'SprayCan', color: '#7C3AED', bg: '#F5F3FF' },
   { id: 'cat-devices', slug: 'medical-devices', name: 'Medical Devices', icon: 'Stethoscope', color: '#0F766E', bg: '#F0FDFA' },
 ];
 
 export const PHARMACIES = [
-  { id: 'pharmacy-001', name: 'Wellness Forever', area: 'Dharampeth, Nagpur', rating: 4.8, isVerified: true, isOpen: true, deliveryTime: '30-60 minutes' },
-  { id: 'pharmacy-002', name: 'MedPlus Nagpur', area: 'Sitabuldi, Nagpur', rating: 4.6, isVerified: true, isOpen: true, deliveryTime: '45-60 minutes' },
-  { id: 'pharmacy-003', name: 'City Care Pharmacy', area: 'Civil Lines, Nagpur', rating: 4.7, isVerified: true, isOpen: false, deliveryTime: '60-90 minutes' },
+  { id: 'pharmacy-001', name: 'Wellness Forever', area: 'Dharampeth, Nagpur', rating: 4.8, isVerified: true, isOpen: true, deliveryTime: '30-45 min' },
+  { id: 'pharmacy-002', name: 'MedPlus Nagpur', area: 'Sitabuldi, Nagpur', rating: 4.6, isVerified: true, isOpen: true, deliveryTime: '35-50 min' },
+  { id: 'pharmacy-003', name: 'City Care Pharmacy', area: 'Civil Lines, Nagpur', rating: 4.7, isVerified: true, isOpen: true, deliveryTime: '30-60 min' },
+  { id: 'pharmacy-004', name: 'Seva Medical Store', area: 'Ramdaspeth, Nagpur', rating: 4.9, isVerified: true, isOpen: true, deliveryTime: '25-45 min' },
+  { id: 'pharmacy-005', name: 'Apollo Pharmacy Hub', area: 'Sadar, Nagpur', rating: 4.7, isVerified: true, isOpen: true, deliveryTime: '30-55 min' },
+  { id: 'pharmacy-006', name: 'LifeLine Chemist', area: 'Wardha Road, Nagpur', rating: 4.5, isVerified: true, isOpen: true, deliveryTime: '40-60 min' },
+  { id: 'pharmacy-007', name: 'Arogya Medico', area: 'Pratap Nagar, Nagpur', rating: 4.6, isVerified: true, isOpen: true, deliveryTime: '35-55 min' },
+  { id: 'pharmacy-008', name: 'Nagpur Care Chemist', area: 'Manish Nagar, Nagpur', rating: 4.8, isVerified: true, isOpen: true, deliveryTime: '30-50 min' },
 ];
 
 const P = (overrides) => ({
@@ -113,45 +122,57 @@ export const PRODUCTS = [
   mk(53, 'Digital Weight Scale (HealthSense)', 'cat-devices', 'Body composition scale', 'HealthSense', '1 unit', 1499, 20, { pop: 60, rating: 4.4 }),
   mk(54, 'Hot Water Bag (Reliance)', 'cat-devices', 'Reusable heating pad, 2 L', 'Reliance', '1 unit', 320, 15, { pop: 48 }),
   mk(55, 'Tynor Knee Cap Support', 'cat-devices', 'Compression knee support, size L', 'Tynor', '1 pair', 449, 14, { pop: 52, rating: 4.3 }),
+  // Pain relief
+  mk(56, 'Combiflam Tablet', 'cat-pain', 'Ibuprofen 400mg + Paracetamol 325mg', 'Sanofi', 'Strip of 20 tablets', 46, 10, { pop: 85, rating: 4.7 }),
+  mk(57, 'Saridon Headache Tablet', 'cat-pain', 'Propyphenazone + Paracetamol + Caffeine', 'Bayer', 'Strip of 10 tablets', 48, 10, { pop: 80, rating: 4.6 }),
+  // Pollution care
+  mk(58, '3M N95 Protective Mask (Pack of 5)', 'cat-pollution', 'Particulate respirator, 95% filtration', '3M', 'Pack of 5', 399, 15, { pop: 74, rating: 4.7 }),
+  mk(59, 'Nasivion Classic Nasal Spray', 'cat-pollution', 'Oxymetazoline Hydrochloride 0.05%', 'Procter & Gamble', '10 ml', 112, 12, { pop: 69, rating: 4.5 }),
+  // Homeopathy
+  mk(60, 'SBL Arnica Montana 30C Dilution', 'cat-homeopathy', 'Arnica Montana Homeopathic Dilution', 'SBL', '30 ml', 105, 10, { pop: 65, rating: 4.6 }),
+  mk(61, 'Dr. Reckeweg R89 Hair Care Drops', 'cat-homeopathy', 'Homeopathic scalp & hair drops', 'Dr. Reckeweg', '30 ml', 310, 10, { pop: 62, rating: 4.5 }),
+  // Sprays & Gels
+  mk(62, 'Volini Pain Relief Spray', 'cat-sprays', 'Diclofenac Diethylamine + Methyl Salicylate', 'Sun Pharma', '100 g', 340, 15, { pop: 88, rating: 4.7 }),
+  mk(63, 'Moov Pain Relief Cream Gel', 'cat-sprays', 'Wintergreen Oil + Nilgiri Oil', 'Reckitt', '50 g', 195, 12, { pop: 83, rating: 4.6 }),
 ];
 
 export const BRANDS = [
   'Sun Pharma', 'Cipla', "Dr. Reddy's", 'Lupin', 'Zydus',
-  'Mankind', 'Alkem', 'Abbott', 'Torrent Pharmaceuticals',
+  'Mankind', 'Alkem', 'Torrent Pharma', 'Abbott', 'Glenmark',
 ];
 
 export const OFFERS = [
   {
     id: 'offer-first',
-    title: '10% OFF on your first order',
-    description: 'New to MedsSeva? Enjoy an instant 10% discount on your first medicine order.',
-    code: 'FIRST10',
-    accent: '#E50914',
+    title: '20% OFF on your first order',
+    description: 'New to MedsSeva? Enjoy an instant 20% discount on your first medicine order.',
+    code: 'FIRST20',
+    accent: '#16A34A',
   },
   {
     id: 'offer-every',
     title: '10% OFF on every order',
     description: 'Because every order matters. Flat 10% off, every single time you order.',
     code: 'SEVA10',
-    accent: '#10B981',
+    accent: '#0B2C5D',
   },
 ];
 
 export const DELIVERY_CONFIG = {
   deliveryFee: 29,
-  freeDeliveryThreshold: 499,
+  freeDeliveryThreshold: 199,
 };
 
 export const SUPPORT = {
-  whatsapp: '+91 XXXXXXXXXX',
-  phone: '+91 XXXXXXXXXX',
+  whatsapp: '+91 98765 43210',
+  phone: '+91 712 000 0000',
   email: 'support@medsseva.in',
   address: 'Nagpur, Maharashtra, India',
 };
 
 export const PAYMENT_METHODS = [
   { id: 'COD', label: 'Cash on Delivery', description: 'Pay in cash when your order arrives.' },
-  { id: 'UPI_ON_DELIVERY', label: 'UPI on Delivery', description: 'Scan and pay via UPI when the order is delivered.' },
+  { id: 'UPI_ON_DELIVERY', label: 'UPI Payment', description: 'Pay via GPay, PhonePe, Paytm or UPI ID (Test UI).' },
 ];
 
 export const ORDER_STATUSES = [

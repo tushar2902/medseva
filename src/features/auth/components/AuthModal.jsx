@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -11,6 +12,7 @@ import { useAppStore } from '@/store/authStore';
 import { authService } from '@/services/auth.service';
 import { MESSAGES } from '@/constants/messages';
 import { DEMO_ACCOUNTS, ROLE_LABELS } from '@/store/authStore';
+import { getHomeRouteForRole } from '@/constants/routes';
 
 const loginSchema = z.object({
   email: z.string().min(1, 'Email is required').email('Enter a valid email address'),
@@ -49,17 +51,25 @@ function PasswordInput({ registerRef, error, label, placeholder }) {
 }
 
 function LoginForm() {
+  const navigate = useNavigate();
   const closeAuthModal = useAppStore((s) => s.closeAuthModal);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   });
 
+  const handleSuccess = (user) => {
+    toast.success(MESSAGES.LOGIN_SUCCESS, { description: `Signed in as ${ROLE_LABELS[user.role]}` });
+    closeAuthModal();
+    if (user.role !== 'customer') {
+      navigate(getHomeRouteForRole(user.role), { replace: true });
+    }
+  };
+
   const onSubmit = async (values) => {
     try {
       const user = await authService.login(values);
-      toast.success(MESSAGES.LOGIN_SUCCESS, { description: `Signed in as ${ROLE_LABELS[user.role]}` });
-      closeAuthModal();
+      handleSuccess(user);
     } catch (err) {
       toast.error(err.message);
     }
@@ -78,10 +88,7 @@ function LoginForm() {
             <button
               key={key}
               type="button"
-              onClick={() => authService.login({ email: acc.email, password: acc.password }).then((u) => {
-                toast.success(MESSAGES.LOGIN_SUCCESS, { description: `Signed in as ${ROLE_LABELS[u.role]}` });
-                closeAuthModal();
-              })}
+              onClick={() => authService.login({ email: acc.email, password: acc.password }).then(handleSuccess).catch((err) => toast.error(err.message))}
               className="flex w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-left transition hover:ring-1 hover:ring-primary-600/30"
             >
               <span className="font-medium text-body">{ROLE_LABELS[acc.role]}</span>
@@ -95,6 +102,7 @@ function LoginForm() {
 }
 
 function RegisterForm() {
+  const navigate = useNavigate();
   const closeAuthModal = useAppStore((s) => s.closeAuthModal);
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(registerSchema),
@@ -103,9 +111,12 @@ function RegisterForm() {
 
   const onSubmit = async (values) => {
     try {
-      await authService.register(values);
+      const user = await authService.register(values);
       toast.success(MESSAGES.REGISTER_SUCCESS);
       closeAuthModal();
+      if (user.role !== 'customer') {
+        navigate(getHomeRouteForRole(user.role), { replace: true });
+      }
     } catch (err) {
       toast.error(err.message);
     }

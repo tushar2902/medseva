@@ -1,0 +1,124 @@
+{
+  "orders": [
+    {
+      "id": "order-1796989527315",
+      "orderNumber": "MSV-2026-003",
+      "userId": "user-customer",
+      "userEmail": "customer@medsseva.in",
+      "items": [
+        {
+          "id": "prod-011",
+          "name": "Shelcal 500 Tablet",
+          "packSize": "Strip of 15 tablets",
+          "price": 128,
+          "discountedPrice": 110.08,
+          "pharmacyId": "pharmacy-001",
+          "requiresPrescription": false,
+          "maxStock": 100,
+          "quantity": 1
+        }
+      ],
+      "address": {
+        "fullName": "Aarti Deshmukh",
+        "mobile": "9876543210",
+        "house": "43",
+        "street": "gfrd",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "pincode": "453245",
+        "note": "",
+        "paymentMethod": "UPI_ON_DELIVERY"
+      },
+      "paymentMethod": "UPI_ON_DELIVERY",
+      "paymentDetails": {
+        "paymentId": "pay_test_MXIX60QO",
+        "upiId": "gpay@upi",
+        "method": "UPI",
+        "status": "PAID",
+        "paidAt": "2026-12-11T11:45:27.294Z"
+      },
+      "prescriptionFileName": null,
+      "subtotal": 128,
+      "discount": 17.92,
+      "deliveryFee": 29,
+      "totalAmount": 139.07999999999998,
+      "status": "ORDER_PLACED",
+      "createdAt": "2026-12-11T11:45:27.315Z"
+    },
+    {
+      "id": "order-1796988747857",
+      "orderNumber": "MSV-2026-002",
+      "userId": "user-customer",
+      "userEmail": "customer@medsseva.in",
+      "items": [
+        {
+          "id": "prod-056",
+          "name": "Combiflam Tablet",
+          "packSize": "Strip of 20 tablets",
+          "price": 46,
+          "discountedPrice": 41.4,
+          "pharmacyId": "pharmacy-001",
+          "requiresPrescription": false,
+          "maxStock": 100,
+          "quantity": 1
+        }
+      ],
+      "address": {
+        "fullName": "Aarti Deshmukh",
+        "mobile": "9876543210",
+        "house": "43",
+        "street": "gfrd",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "pincode": "453245",
+        "note": ""
+      },
+      "paymentMethod": "COD",
+      "paymentDetails": null,
+      "prescriptionFileName": null,
+      "subtotal": 46,
+      "discount": 4.600000000000001,
+      "deliveryFee": 29,
+      "totalAmount": 70.4,
+      "status": "DELIVERED",
+      "createdAt": "2026-12-11T11:32:27.857Z"
+    },
+    {
+      "id": "order-1796987613307",
+      "orderNumber": "MSV-2026-001",
+      "userId": "user-customer",
+      "userEmail": "customer@medsseva.in",
+      "items": [
+        {
+          "id": "prod-001",
+          "name": "Dolo 650 Tablet",
+          "packSize": "Strip of 15 tablets",
+          "price": 38.8,
+          "discountedPrice": 34.92,
+          "pharmacyId": "pharmacy-001",
+          "requiresPrescription": false,
+          "maxStock": 100,
+          "quantity": 1
+        }
+      ],
+      "address": {
+        "fullName": "Aarti Deshmukh",
+        "mobile": "9876543210",
+        "house": "345",
+        "street": "vfbgf",
+        "city": "Nagpur",
+        "state": "Maharashtra",
+        "pincode": "432567",
+        "note": ""
+      },
+      "paymentMethod": "COD",
+      "prescriptionFileName": null,
+      "subtotal": 38.8,
+      "discount": 3.8799999999999955,
+      "deliveryFee": 29,
+      "totalAmount": 63.92,
+      "status": "ORDER_PLACED",
+      "createdAt": "2026-12-11T11:13:33.307Z"
+    }
+  ]
+}

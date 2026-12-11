@@ -108,7 +108,7 @@ export default function ProductsPage({ devices = false }) {
             type="checkbox"
             checked={filters.prescriptionOnly === true}
             onChange={(e) => update({ prescriptionOnly: e.target.checked ? true : null })}
-            className="h-4 w-4 accent-[#E50914]"
+            className="h-4 w-4 accent-[#16A34A]"
           />
           Prescription required only
         </label>

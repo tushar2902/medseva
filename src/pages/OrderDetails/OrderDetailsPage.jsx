@@ -152,7 +152,12 @@ export default function OrderDetailsPage() {
               <CreditCard className="h-4 w-4 text-primary-600" /> Payment & Summary
             </h2>
             <p className="mb-3 text-sm text-subtle">
-              {order.paymentMethod === 'COD' ? 'Cash on Delivery' : 'UPI on Delivery'}
+              {order.paymentMethod === 'COD' ? 'Cash on Delivery' : 'UPI Payment'}
+              {order.paymentDetails?.paymentId && (
+                <span className="mt-1 block text-xs font-semibold text-primary-700">
+                  Paid (Test Mode) · {order.paymentDetails.paymentId}
+                </span>
+              )}
             </p>
             <div className="space-y-2 border-t border-hairline pt-3 text-sm">
               <div className="flex justify-between text-subtle"><span>Subtotal</span><span>{formatCurrency(order.subtotal)}</span></div>

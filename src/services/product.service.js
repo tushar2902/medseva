@@ -1,15 +1,63 @@
 import { PRODUCTS, PHARMACIES } from '@/common/mockData';
+import { getStorageItem } from '@/common/storage';
 
-const delay = (ms = 400) => new Promise((resolve) => setTimeout(resolve, ms));
+const delay = (ms = 200) => new Promise((resolve) => setTimeout(resolve, ms));
+const LOCAL_DISCOUNTS_KEY = 'medsseva:product_discounts';
 
 const getPharmacy = (pharmacyId) => PHARMACIES.find((p) => p.id === pharmacyId) || PHARMACIES[0];
 
-const decorate = (product) => ({ ...product, pharmacy: getPharmacy(product.pharmacyId) });
+async function fetchCatalogState() {
+  try {
+    const res = await fetch('/api/products/catalog');
+    const contentType = res.headers.get('content-type') || '';
+    if (res.ok && contentType.includes('application/json')) {
+      const data = await res.json();
+      return {
+        added: Array.isArray(data?.added) ? data.added : [],
+        updated: data?.updated && typeof data.updated === 'object' ? data.updated : {},
+        deletedIds: Array.isArray(data?.deletedIds) ? data.deletedIds : [],
+        discounts: data?.discounts && typeof data.discounts === 'object' ? data.discounts : {},
+      };
+    }
+  } catch {
+    // fallback below
+  }
+  return {
+    added: [],
+    updated: {},
+    deletedIds: [],
+    discounts: getStorageItem(LOCAL_DISCOUNTS_KEY, {}),
+  };
+}
+
+const decorate = (product, overrides = {}) => {
+  const overrideDiscount = overrides[product.id];
+  const discountPercentage = typeof overrideDiscount === 'number' ? overrideDiscount : product.discountPercentage;
+  const discountedPrice = Math.round(product.price * (1 - discountPercentage / 100) * 100) / 100;
+  return {
+    ...product,
+    discountPercentage,
+    discountedPrice,
+    pharmacy: getPharmacy(product.pharmacyId),
+  };
+};
+
+async function getMergedProducts() {
+  const { added, updated, deletedIds, discounts } = await fetchCatalogState();
+  const deletedSet = new Set(deletedIds);
+  const base = PRODUCTS.filter((p) => p.isActive && !deletedSet.has(p.id)).map((p) =>
+    decorate(updated[p.id] ? { ...p, ...updated[p.id] } : p, discounts),
+  );
+  const addedList = added
+    .filter((p) => p && p.isActive !== false && !deletedSet.has(p.id))
+    .map((p) => decorate(p, discounts));
+  return [...addedList, ...base];
+}
 
 export const productService = {
   async getAll({ search = '', categoryId = '', maxPrice = null, prescriptionOnly = null, sort = 'popularity', page = 1, pageSize = 12 } = {}) {
-    await delay(300);
-    let list = PRODUCTS.filter((p) => p.isActive);
+    await delay(150);
+    let list = await getMergedProducts();
 
     if (search) {
       const q = search.toLowerCase();
@@ -35,32 +83,34 @@ export const productService = {
     const total = list.length;
     const totalPages = Math.ceil(total / pageSize);
     const start = (page - 1) * pageSize;
-    return { items: list.slice(start, start + pageSize).map(decorate), total, page, totalPages };
+    return { items: list.slice(start, start + pageSize), total, page, totalPages };
   },
 
   async getById(productId) {
-    await delay(250);
-    const product = PRODUCTS.find((p) => p.slug === productId || p.id === productId);
+    await delay(150);
+    const list = await getMergedProducts();
+    const product = list.find((p) => p.slug === productId || p.id === productId);
     if (!product) throw new Error('Product not found');
-    return decorate(product);
+    return product;
   },
 
   async getRelated(productId, limit = 4) {
-    await delay(200);
-    const product = PRODUCTS.find((p) => p.slug === productId || p.id === productId);
+    await delay(150);
+    const list = await getMergedProducts();
+    const product = list.find((p) => p.slug === productId || p.id === productId);
     if (!product) return [];
-    return PRODUCTS.filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
-      .slice(0, limit)
-      .map(decorate);
+    return list.filter((p) => p.categoryId === product.categoryId && p.id !== product.id).slice(0, limit);
   },
 
   async getPopular(limit = 8) {
-    await delay(200);
-    return [...PRODUCTS].sort((a, b) => b.popularity - a.popularity).slice(0, limit).map(decorate);
+    await delay(150);
+    const list = await getMergedProducts();
+    return [...list].sort((a, b) => b.popularity - a.popularity).slice(0, limit);
   },
 
   async getByCategory(categoryId, limit = 8) {
-    await delay(200);
-    return PRODUCTS.filter((p) => p.categoryId === categoryId).slice(0, limit).map(decorate);
+    await delay(150);
+    const list = await getMergedProducts();
+    return list.filter((p) => p.categoryId === categoryId).slice(0, limit);
   },
 };

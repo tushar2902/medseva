@@ -12,5 +12,7 @@ export const addressSchema = z.object({
 });
 
 export const checkoutSchema = z.object({
-  paymentMethod: z.enum(['COD', 'UPI_ON_DELIVERY'], { errorMap: () => ({ message: 'Select a payment method' }) }),
+  paymentMethod: z.enum(['COD', 'UPI_ON_DELIVERY'], { message: 'Select a payment method' }),
 });
+
+export const checkoutFormSchema = addressSchema.merge(checkoutSchema);

@@ -1,0 +1,32 @@
+{
+  "users": [
+    {
+      "id": "user-customer",
+      "name": "Aarti Deshmukh",
+      "mobile": "9876543210",
+      "email": "customer@medsseva.in",
+      "passwordHash": "cac447efd8a49979e9f60e1ecbe19d23:e2f85d6d0da60626eba63c320515f8c1abe132825d26c1a709181fa453142760",
+      "role": "customer",
+      "createdAt": "2026-12-11T10:59:12.988Z"
+    },
+    {
+      "id": "user-pharmacy",
+      "name": "Wellness Forever",
+      "mobile": "9876543211",
+      "email": "pharmacy@medsseva.in",
+      "passwordHash": "c73daa94b652161d79c69d9b9a52019d:e3a21e44b3475d7ef0b05862baee07baaba576ca22739b46178469374a237d13",
+      "role": "pharmacy",
+      "createdAt": "2026-12-11T10:59:12.988Z"
+    },
+    {
+      "id": "user-rider",
+      "name": "Rahul Kamble",
+      "mobile": "9876543212",
+      "email": "rider@medsseva.in",
+      "passwordHash": "1efca7c6378292e0c1ed91362cb485d1:e23eeb7df11018248991c351faf7c9ef32c3a18d131e2e4e57570e902306ead6",
+      "role": "rider",
+      "createdAt": "2026-12-11T10:59:12.988Z"
+    }
+  ],
+  "tokens": []
+}
