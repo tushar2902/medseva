@@ -33,9 +33,9 @@ function ProductCard({ product }) {
       role="link"
       tabIndex={0}
       onKeyDown={(e) => e.key === 'Enter' && open()}
-      className="group flex cursor-pointer flex-col rounded-2xl border border-hairline bg-white p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover"
+      className="group flex min-w-0 cursor-pointer flex-col rounded-2xl border border-hairline bg-white p-3 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-card-hover sm:p-4"
     >
-      <div className="relative mb-3 flex h-36 items-center justify-center overflow-hidden rounded-xl bg-slate-50">
+      <div className="relative mb-2.5 flex h-28 items-center justify-center overflow-hidden rounded-xl bg-slate-50 sm:mb-3 sm:h-36">
         <ProductImage
           product={product}
           className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
@@ -50,12 +50,12 @@ function ProductCard({ product }) {
         </div>
       </div>
 
-      <h3 className="mb-1 line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-snug text-body">{product.name}</h3>
-      <p className="mb-0.5 line-clamp-1 text-xs text-subtle">{product.composition}</p>
-      <p className="mb-2 line-clamp-1 text-xs font-medium text-slate-500">{product.manufacturer}</p>
+      <h3 className="mb-1 line-clamp-2 min-h-[2.35rem] text-xs font-bold leading-snug text-body sm:min-h-[2.5rem] sm:text-sm">{product.name}</h3>
+      <p className="mb-0.5 line-clamp-1 text-[11px] text-subtle sm:text-xs">{product.composition}</p>
+      <p className="mb-2 line-clamp-1 text-[11px] font-medium text-slate-500 sm:text-xs">{product.manufacturer}</p>
 
-      <div className="mb-3 flex items-center justify-between text-xs">
-        <span className="flex items-center gap-1 font-semibold text-body">
+      <div className="mb-2.5 flex items-center justify-between gap-2 text-[11px] sm:mb-3 sm:text-xs">
+        <span className="flex shrink-0 items-center gap-1 font-semibold text-body">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
           {product.rating.toFixed(1)}
         </span>
@@ -63,19 +63,19 @@ function ProductCard({ product }) {
       </div>
 
       <div className="mt-auto">
-        <div className="mb-3 flex items-baseline gap-2">
-          <span className="text-base font-extrabold text-body">{formatCurrency(product.discountedPrice)}</span>
+        <div className="mb-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5 sm:mb-3">
+          <span className="text-sm font-extrabold text-body sm:text-base">{formatCurrency(product.discountedPrice)}</span>
           {product.discountPercentage > 0 && (
-            <span className="text-xs text-slate-400 line-through">{formatCurrency(product.price)}</span>
+            <span className="text-[11px] text-slate-400 line-through sm:text-xs">{formatCurrency(product.price)}</span>
           )}
         </div>
         <button
           onClick={handleAdd}
           disabled={product.stock <= 0}
-          className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-primary-600 text-sm font-semibold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="flex h-9 w-full items-center justify-center gap-1.5 rounded-xl bg-primary-600 px-2 text-xs font-semibold text-white transition-colors hover:bg-primary-700 disabled:cursor-not-allowed disabled:bg-slate-300 sm:gap-2 sm:text-sm"
         >
-          <ShoppingCart className="h-4 w-4" />
-          {product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}
+          <ShoppingCart className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
+          <span className="truncate">{product.stock > 0 ? 'Add to Cart' : 'Out of Stock'}</span>
         </button>
       </div>
     </div>

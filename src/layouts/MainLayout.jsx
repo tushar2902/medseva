@@ -17,7 +17,7 @@ export default function MainLayout() {
   const cartCount = useCartStore(selectCartCount);
 
   return (
-    <div className="flex min-h-screen flex-col pb-16 lg:pb-0">
+    <div className="flex min-h-screen flex-col overflow-x-clip pb-16 lg:pb-0">
       <Header />
       <main className="flex-1">
         <Outlet />
@@ -39,14 +39,16 @@ export default function MainLayout() {
         </Link>
         <button
           onClick={openCartDrawer}
-          className="relative flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-subtle"
+          className="flex flex-col items-center justify-center gap-0.5 py-1 text-[11px] font-semibold text-subtle"
         >
-          <ShoppingCart className="h-4 w-4" />
-          {cartCount > 0 && (
-            <span className="absolute right-6 top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary-600 px-1 text-[10px] font-bold text-white">
-              {cartCount}
-            </span>
-          )}
+          <span className="relative">
+            <ShoppingCart className="h-4 w-4" />
+            {cartCount > 0 && (
+              <span className="absolute -right-2.5 -top-1.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary-600 px-1 text-[10px] font-bold text-white">
+                {cartCount}
+              </span>
+            )}
+          </span>
           Cart
         </button>
         <Link

@@ -22,6 +22,57 @@ const NAV_LINKS = [
 
 const LOCATIONS = ['Home Address · Nagpur', 'Dharampeth, Nagpur', 'Sitabuldi, Nagpur', 'Civil Lines, Nagpur', 'Ramdaspeth, Nagpur'];
 
+function HeaderSearch({
+  search,
+  onSearchChange,
+  onFocus,
+  onSubmit,
+  showSuggestions,
+  suggestions,
+  onSelectSuggestion,
+  inputClassName,
+  iconLeftClassName,
+}) {
+  return (
+    <div className="relative w-full">
+      <form onSubmit={onSubmit}>
+        <Search className={`pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-subtle ${iconLeftClassName}`} />
+        <input
+          value={search}
+          onChange={onSearchChange}
+          onFocus={onFocus}
+          placeholder="Search medicines, salts, baby care, skincare..."
+          className={`input-base ${inputClassName}`}
+          aria-label="Search products"
+        />
+      </form>
+      {showSuggestions && suggestions.length > 0 && (
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-hairline bg-white shadow-card-hover">
+          {suggestions.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => onSelectSuggestion(s)}
+              className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
+            >
+              <Search className="h-3.5 w-3.5 shrink-0 text-subtle" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-medium text-body">{s.name}</span>
+                <span className="block truncate text-xs text-subtle">{s.composition}</span>
+              </span>
+            </button>
+          ))}
+          <button
+            onClick={onSubmit}
+            className="w-full border-t border-hairline px-4 py-2.5 text-left text-sm font-semibold text-primary-600 hover:bg-slate-50"
+          >
+            See all results for &ldquo;{search}&rdquo;
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function Header() {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
@@ -137,41 +188,18 @@ export default function Header() {
             )}
           </div>
 
-          <div className="relative hidden flex-1 md:block">
-            <form onSubmit={submitSearch}>
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-subtle" />
-              <input
-                value={search}
-                onChange={(e) => { setSearch(e.target.value); setShowSuggestions(true); }}
-                onFocus={() => setShowSuggestions(true)}
-                placeholder="Search medicines, salts, baby care, skincare..."
-                className="input-base pl-11"
-                aria-label="Search products"
-              />
-            </form>
-            {showSuggestions && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-hairline bg-white shadow-card-hover">
-                {suggestions.map((s) => (
-                  <button
-                    key={s.id}
-                    onClick={() => { navigate(ROUTES.product(s.slug)); setShowSuggestions(false); setSearch(''); }}
-                    className="flex w-full items-center gap-3 px-4 py-2.5 text-left transition hover:bg-slate-50"
-                  >
-                    <Search className="h-3.5 w-3.5 shrink-0 text-subtle" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-body">{s.name}</span>
-                      <span className="block truncate text-xs text-subtle">{s.composition}</span>
-                    </span>
-                  </button>
-                ))}
-                <button
-                  onClick={submitSearch}
-                  className="w-full border-t border-hairline px-4 py-2.5 text-left text-sm font-semibold text-primary-600 hover:bg-slate-50"
-                >
-                  See all results for "{search}"
-                </button>
-              </div>
-            )}
+          <div className="hidden flex-1 md:block">
+            <HeaderSearch
+              search={search}
+              onSearchChange={(e) => { setSearch(e.target.value); setShowSuggestions(true); }}
+              onFocus={() => setShowSuggestions(true)}
+              onSubmit={submitSearch}
+              showSuggestions={showSuggestions}
+              suggestions={suggestions}
+              onSelectSuggestion={(s) => { navigate(ROUTES.product(s.slug)); setShowSuggestions(false); setSearch(''); }}
+              inputClassName="pl-11"
+              iconLeftClassName="left-4"
+            />
           </div>
 
           <div className="ml-auto flex items-center gap-2">
@@ -229,6 +257,20 @@ export default function Header() {
               <Menu className="h-5 w-5" />
             </button>
           </div>
+        </div>
+
+        <div className="pb-3 md:hidden">
+          <HeaderSearch
+            search={search}
+            onSearchChange={(e) => { setSearch(e.target.value); setShowSuggestions(true); }}
+            onFocus={() => setShowSuggestions(true)}
+            onSubmit={submitSearch}
+            showSuggestions={showSuggestions}
+            suggestions={suggestions}
+            onSelectSuggestion={(s) => { navigate(ROUTES.product(s.slug)); setShowSuggestions(false); setSearch(''); }}
+            inputClassName="py-2 pl-10"
+            iconLeftClassName="left-3.5"
+          />
         </div>
 
         <nav className="hidden items-center gap-1 border-t border-hairline py-1.5 lg:flex">

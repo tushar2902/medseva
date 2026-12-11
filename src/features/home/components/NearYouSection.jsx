@@ -106,14 +106,14 @@ export default function NearYouSection() {
           No products match your search in this collection.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
       )}
 
-      <div className="mt-8 rounded-2xl border border-primary-200 bg-primary-50/70 px-6 py-5 text-center">
+      <div className="mt-8 rounded-2xl border border-primary-200 bg-primary-50/70 px-4 py-5 text-center sm:px-6">
         <p className="text-lg font-extrabold tracking-tight text-navy-900">
           Meds<span className="text-primary-600">Seva</span>
         </p>

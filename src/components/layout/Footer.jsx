@@ -21,8 +21,8 @@ const SERVICES = [
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t border-hairline bg-navy-900 text-slate-300">
-      <div className="container-app py-14">
+    <footer className="mt-10 border-t border-hairline bg-navy-900 text-slate-300 sm:mt-16">
+      <div className="container-app py-10 sm:py-14">
         <div className="mb-10 rounded-2xl border border-white/10 bg-white/5 px-6 py-6 text-center">
           <p className="text-2xl font-extrabold tracking-tight text-white">
             Meds<span className="text-primary-400">Seva</span>
@@ -33,7 +33,7 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           <div className="lg:col-span-2">
             <Link to={ROUTES.HOME} className="mb-4 flex items-center gap-2">
               <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0" aria-hidden="true">

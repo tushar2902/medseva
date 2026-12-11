@@ -12,12 +12,12 @@ const SERVICES = [
 export default function ServiceCards() {
   return (
     <section className="container-app py-8">
-      <div className="mb-5 flex items-end justify-between">
-        <div>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+        <div className="min-w-0">
           <h2 className="text-xl font-extrabold text-navy-900 sm:text-2xl">Healthcare Services</h2>
-          <p className="mt-0.5 text-sm text-subtle">Lab tests, doctors, physiotherapy and blood bank support.</p>
+          <p className="mt-0.5 text-xs text-subtle sm:text-sm">Lab tests, doctors, physiotherapy and blood bank support.</p>
         </div>
-        <Link to={ROUTES.SERVICES} className="hidden items-center gap-1 text-sm font-bold text-primary-600 hover:gap-2 sm:flex">
+        <Link to={ROUTES.SERVICES} className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-primary-600 hover:gap-2 sm:text-sm">
           View all <ArrowRight className="h-4 w-4" />
         </Link>
       </div>
@@ -26,9 +26,9 @@ export default function ServiceCards() {
           <Link
             key={slug}
             to={ROUTES.service(slug)}
-            className="group flex flex-col rounded-2xl border border-hairline bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover sm:p-5"
+            className="group flex min-w-0 flex-col rounded-2xl border border-hairline bg-white p-3.5 shadow-card transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover sm:p-5"
           >
-            <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl" style={{ backgroundColor: bg, color }}>
+            <span className="mb-2.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl sm:mb-3 sm:h-12 sm:w-12" style={{ backgroundColor: bg, color }}>
               <Icon className="h-5 w-5" />
             </span>
             <h3 className="mb-1 text-sm font-bold text-body sm:text-base">{name}</h3>

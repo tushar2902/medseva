@@ -30,24 +30,28 @@ export default function CategoryGrid() {
         <p className="mt-1 text-sm text-subtle">Everything your family needs, organised and easy to find.</p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
         {ordered.map((cat) => (
           <Link
             key={cat.id}
             to={ROUTES.category(cat.slug)}
-            className="group flex items-center gap-3 rounded-2xl border border-hairline bg-white p-4 shadow-card transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover"
+            className="group flex min-w-0 items-center gap-2.5 rounded-2xl border border-hairline bg-white p-3 shadow-card transition hover:-translate-y-0.5 hover:border-primary-300 hover:shadow-card-hover sm:gap-3 sm:p-4"
           >
-            <CategoryIcon category={cat} size="md" />
-            <span className="text-sm font-bold leading-snug text-body group-hover:text-primary-700">
+            <CategoryIcon category={cat} size="sm" />
+            <span className="min-w-0 text-xs font-bold leading-snug text-body group-hover:text-primary-700 sm:text-sm">
               {cat.name}
             </span>
           </Link>
         ))}
       </div>
 
-      <p className="mt-6 text-center text-xs font-semibold text-subtle sm:text-sm">
-        Order Medicines <span className="mx-1.5 text-primary-600">|</span> Free Health Check-ups <span className="mx-1.5 text-primary-600">|</span> Doorstep Delivery within 1 hour
-      </p>
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-xs font-semibold text-subtle sm:text-sm">
+        <span>Order Medicines</span>
+        <span className="text-primary-600" aria-hidden="true">|</span>
+        <span>Free Health Check-ups</span>
+        <span className="text-primary-600" aria-hidden="true">|</span>
+        <span>Doorstep Delivery within 1 hour</span>
+      </div>
     </section>
   );
 }

@@ -20,7 +20,7 @@ function BrandCard({ brand, accent }) {
 
   return (
     <div
-      className="flex flex-col items-center justify-center rounded-2xl border border-hairline bg-surface px-3 py-4 text-center transition hover:border-primary-300 hover:bg-primary-50/30"
+      className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-hairline bg-surface px-3 py-4 text-center transition hover:border-primary-300 hover:bg-primary-50/30"
       title={name}
     >
       {showImage ? (
@@ -29,21 +29,21 @@ function BrandCard({ brand, accent }) {
             <img
               src={imageUrl}
               alt={name}
-              className="max-h-full max-w-[110px] object-contain"
+              className="max-h-full max-w-full object-contain sm:max-w-[110px]"
               onError={() => setImgFailed(true)}
             />
           </div>
-          <span className="text-xs font-semibold text-navy-900 sm:text-sm">{name}</span>
+          <span className="w-full truncate text-xs font-semibold text-navy-900 sm:text-sm">{name}</span>
         </>
       ) : (
         <>
           <span
-            className="text-sm font-extrabold tracking-tight sm:text-base"
+            className="w-full truncate text-sm font-extrabold tracking-tight sm:text-base"
             style={{ color: accent }}
           >
             {name}
           </span>
-          <span className="mt-1 text-[11px] font-medium text-subtle">{name}</span>
+          <span className="mt-1 w-full truncate text-[11px] font-medium text-subtle">{name}</span>
         </>
       )}
     </div>
@@ -59,7 +59,7 @@ export default function BrandStrip() {
           <Pill className="h-5 w-5 text-primary-600" />
         </h2>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
           {BRANDS.map((brand, idx) => {
             const key = typeof brand === 'string' ? brand : brand?.name || idx;
             return (

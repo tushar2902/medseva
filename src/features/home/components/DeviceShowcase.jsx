@@ -16,21 +16,21 @@ export default function DeviceShowcase() {
   return (
     <section className="bg-surface py-10">
       <div className="container-app">
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-sm font-bold text-navy-900">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm font-bold text-navy-900">
             <span>Medical Device</span>
             <span className="text-primary-600">|</span>
             <span className="text-subtle">Hospital-grade essentials at home</span>
           </div>
           <Link
             to={ROUTES.MEDICAL_DEVICES}
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 transition hover:text-primary-700"
+            className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-primary-600 transition hover:text-primary-700 sm:text-sm"
           >
             View all devices <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
-        <div className="mb-6 overflow-hidden rounded-3xl border border-hairline bg-white p-3 shadow-card sm:p-5">
+        <div className="mb-6 overflow-hidden rounded-2xl border border-hairline bg-white p-2 shadow-card sm:rounded-3xl sm:p-5">
           <img
             src="/medical-devices.png"
             alt="Medical Devices — For Better Healthcare"
@@ -41,7 +41,7 @@ export default function DeviceShowcase() {
         {isLoading ? (
           <ProductGridSkeleton count={4} />
         ) : (
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
             {data?.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}

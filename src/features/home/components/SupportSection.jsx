@@ -4,16 +4,16 @@ import { SUPPORT } from '@/common/mockData';
 export default function SupportSection() {
   return (
     <section className="container-app py-8">
-      <div className="grid items-center gap-6 rounded-3xl border border-primary-200 bg-white p-6 shadow-card sm:p-8 lg:grid-cols-2">
-        <div>
+      <div className="grid items-center gap-5 rounded-3xl border border-primary-200 bg-white p-5 shadow-card sm:gap-6 sm:p-8 lg:grid-cols-2">
+        <div className="min-w-0">
           <h2 className="mb-1.5 text-xl font-extrabold text-navy-900 underline decoration-primary-600/40 underline-offset-4 sm:text-2xl">
             Need Help? We&apos;re Just A Click Away.
           </h2>
           <p className="text-sm font-medium text-subtle">
             Need Help Ordering... Our Nagpur-based care team is available 24x7 to assist with medicines, prescriptions, or lab bookings.
           </p>
-          <p className="mt-3 flex items-center gap-2 text-xs font-medium text-subtle">
-            <Mail className="h-4 w-4 text-primary-600" /> {SUPPORT.email}
+          <p className="mt-3 flex items-center gap-2 break-all text-xs font-medium text-subtle">
+            <Mail className="h-4 w-4 shrink-0 text-primary-600" /> {SUPPORT.email}
           </p>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row lg:items-center lg:justify-end">
